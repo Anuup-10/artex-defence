@@ -4,7 +4,7 @@ Rules:
   SCAN_BURST        - sliding-window connection / unique-port / unique-host / SYN-only bursts (EWMA + z-score)
   C2_OUTBOUND       - short outbound flows to non-standard ports or direct-to-IP HTTP with shell-like UA
   TOOL_CHAIN        - per-actor state machine recon -> exploit -> exec -> C2 within a window
-  CREDENTIAL_BURST  - many failed logons from one source or across many users in a short window
+  CREDENTIAL_BURST  - many failed logons from one source in a short window
 """
 from __future__ import annotations
 
@@ -26,13 +26,11 @@ DEFAULTS: dict = {
     "scan_z": 3.0,
     "ewma_alpha": 0.2,
     "c2_min_flows": 2,
-    "c2_min_ports": 4,
-    "c2_min_duration_s": 1.0,
     "c2_max_bytes": 20000,
     "cred_fail_threshold": 10,
     "cred_window_s": 60.0,
     "chain_window_s": 300.0,
-    "http_error_ratio": 0.5,
+    "http_error_ratio": 0.3,
     # asset-inventory mapping used to attribute endpoint (Sysmon) stages to the network actor
     "host_ip_map": {"kali-lab": "127.0.0.1"},
 }
@@ -71,10 +69,6 @@ class _ActorState:
     hosts: deque = field(default_factory=deque)
     syn: deque = field(default_factory=deque)
     http: deque = field(default_factory=deque)
-    ewma: float = 0.0
-    ewma_var: float = 1.0
-    samples: int = 0
-    last_emit: float = 0.0
 
 
 class _Ewma:
@@ -142,7 +136,8 @@ def detect_behaviour(events: list[Event], cfg: dict | None = None, host_ip_map: 
         if e.syn_only:
             st.syn.append((e.ts, 1))
         m = _rate_metrics(st, e.ts, window)
-        # only evaluate once per second per source to avoid repeated alerts in the same burst
+        # the tracker is updated and evaluated at most once per window per source, so a
+        # sustained scan yields one SCAN_BURST finding per source per window
         if e.ts - last_scan_emit.get(e.src_ip, -1e9) < window:
             continue
         z, _mean = ewma_by_src[e.src_ip].update(m["rate"])
@@ -178,7 +173,7 @@ def detect_behaviour(events: list[Event], cfg: dict | None = None, host_ip_map: 
             )
 
     # ---------------- C2_OUTBOUND
-    # short outbound flows from internal sources to non-standard ports, or HTTP to raw IP with shell-like UA.
+    # repeated short outbound flows to non-standard ports, or HTTP on a non-standard port with a shell-like UA.
     # A single short flow to a non-standard port is usually a scan probe, so C2 needs repeated
     # connections (beaconing) to the same destination before it fires.
     c2_seen: set[tuple[str, str, int]] = set()
@@ -225,13 +220,17 @@ def detect_behaviour(events: list[Event], cfg: dict | None = None, host_ip_map: 
                     )
 
     # ---------------- CREDENTIAL_BURST (auth failures)
+    # one finding per source IP per campaign: the rule re-arms only after the source has
+    # been quiet (no failed logon) for a full cred_window_s.
     cred_window = float(c["cred_window_s"])
-    fail_times: deque = deque()
-    fail_users: deque = deque()
     fail_src: dict[str, deque] = defaultdict(deque)
+    last_fail: dict[str, float] = {}
     cred_emitted: set[str] = set()
     for e in events:
         if e.kind == "logon" and not e.success and e.src_ip:
+            if e.src_ip in last_fail and e.ts - last_fail[e.src_ip] > cred_window:
+                cred_emitted.discard(e.src_ip)  # silent for a full window: a new campaign may be reported
+            last_fail[e.src_ip] = e.ts
             fail_src[e.src_ip].append((e.ts, e.user))
             dq = fail_src[e.src_ip]
             while dq and dq[0][0] < e.ts - cred_window:
@@ -255,20 +254,20 @@ def detect_behaviour(events: list[Event], cfg: dict | None = None, host_ip_map: 
                 )
 
     # ---------------- TOOL_CHAIN
-    findings.extend(_tool_chain(events, chain_window, window, c.get("host_ip_map") or {}))
+    findings.extend(_tool_chain(events, chain_window, window, c.get("host_ip_map") or {}, float(c["http_error_ratio"])))
     findings.sort(key=lambda f: (f.ts, f.rule, f.actor))
     return findings
 
 
-def _tool_chain(events: list[Event], chain_window: float, window: float, host_ip_map: dict[str, str] | None = None) -> list[Finding]:
+def _tool_chain(events: list[Event], chain_window: float, window: float, host_ip_map: dict[str, str] | None = None, http_error_ratio: float = 0.3) -> list[Finding]:
     """Per-actor stages: RECON -> EXPLOIT -> EXEC -> C2.
 
     Actor is a source IP for network stages; for endpoint stages (Sysmon) the hostname is
     resolved to that source IP through the asset-inventory map (host_ip_map), so endpoint
     stages merge with the network stages of the same actor. Unmapped hosts keep the hostname
-    as the actor and are judged on endpoint stages alone. A TOOL_CHAIN finding fires when an
-    actor completes >= 3 stages inside chain_window, or completes RECON->EXPLOIT->EXEC (the
-    core intrusion path).
+    as the actor and are judged on endpoint stages alone. A TOOL_CHAIN finding fires at the
+    first moment an actor has >= 3 distinct stages, or RECON->EXPLOIT->EXEC (the core
+    intrusion path), inside a sliding chain_window ending at that stage event.
     """
     stages: dict[str, dict[str, list[tuple[float, Event]]]] = defaultdict(lambda: defaultdict(list))
 
@@ -290,7 +289,7 @@ def _tool_chain(events: list[Event], chain_window: float, window: float, host_ip
                 dq.popleft()
             errs = sum(1 for _, s, _ in dq if s in (400, 401, 403, 404, 500, 502, 503))
             # exploit: many requests then a 2xx/3xx to a sensitive path or just a high request rate
-            if len(dq) >= 10 and errs / max(1, len(dq)) >= 0.3 and e.status in (200, 201, 204, 301, 302):
+            if len(dq) >= 10 and errs / max(1, len(dq)) >= http_error_ratio and e.status in (200, 201, 204, 301, 302):
                 stages[e.src_ip]["EXPLOIT"].append((e.ts, e))
         elif e.kind == "logon" and e.success and e.src_ip:
             # remote interactive logon from a scanning source (SMB/WinRM/SSH)
@@ -314,20 +313,25 @@ def _tool_chain(events: list[Event], chain_window: float, window: float, host_ip
 
     out: list[Finding] = []
     for actor, st in stages.items():
-        present = {k: v for k, v in st.items() if v}
-        if len(present) >= 3 or ("RECON" in present and "EXPLOIT" in present and "EXEC" in present):
-            all_ts = [t for v in present.values() for t, _ in v]
-            t0, t1 = min(all_ts), max(all_ts)
-            if t1 - t0 <= chain_window:
-                evs = [ev for v in present.values() for _, ev in v][:60]
-                seq = " -> ".join(sorted(present, key=lambda s: min(t for t, _ in present[s])))
+        # (ts, stage, Event) for this actor, sorted by time so the window slides forward
+        items = sorted(((t, stage, ev) for stage, lst in st.items() for t, ev in lst), key=lambda x: (x[0], x[1]))
+        left = 0
+        for right, (t_end, _, _) in enumerate(items):
+            while items[left][0] < t_end - chain_window:
+                left += 1
+            win = items[left:right + 1]
+            win_stages = {stage for _, stage, _ in win}
+            if len(win_stages) >= 3 or {"RECON", "EXPLOIT", "EXEC"} <= win_stages:
+                t0 = win[0][0]
+                evs = [ev for _, _, ev in win][:60]
+                seq = " -> ".join(sorted(win_stages, key=lambda s: min(t for t, stg, _ in win if stg == s)))
                 out.append(
                     Finding(
                         rule="TOOL_CHAIN",
-                        ts=t1,
+                        ts=t_end,
                         severity=SEVERITY["TOOL_CHAIN"],
                         actor=actor,
-                        summary=f"Tool-chain sequence from {actor} within {t1 - t0:.0f}s: {seq}",
+                        summary=f"Tool-chain sequence from {actor} within {t_end - t0:.0f}s: {seq}",
                         techniques=techniques_for("TOOL_CHAIN"),
                         evidence=[_ev(ev) for ev in evs],
                         layer="behavioural",
@@ -335,4 +339,5 @@ def _tool_chain(events: list[Event], chain_window: float, window: float, host_ip
                         related=sorted({ev.dest_ip for ev in evs if ev.dest_ip}),
                     )
                 )
+                break
     return out

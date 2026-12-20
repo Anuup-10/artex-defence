@@ -20,15 +20,15 @@ re-run the command).
 
 | File | Sigma id | Rule name | Engine rule ID | ATT&CK technique(s) | Layer | Logsource |
 |---|---|---|---|---|---|---|
-| `aof_user_agent.yml` | `5f0f2c1e-artex-0001` | Potential Agentic Offensive Framework User Agent | `AOF_USER_AGENT` | T1595.002 | signature | category: webserver, product: suricata |
-| `web_shell_drop.yml` | `5f0f2c1e-artex-0002` | Web Shell Drop via certutil -decode or Base64 Pipe | `WEB_SHELL_DROP` | T1505.003, T1140 (engine also maps T1105) | signature | category: process_creation, product: windows |
-| `webshell_child_process.yml` | `5f0f2c1e-artex-0003` | Web Server Process Spawning Shell or Certutil | `WEBSHELL_CHILD_PROCESS` | T1505.003, T1059.001, T1059.003, T1059.004 | signature | category: process_creation, product: windows |
-| `encoded_powershell.yml` | `5f0f2c1e-artex-0004` | Encoded PowerShell Execution | `ENCODED_POWERSHELL` | T1059.001, T1140 | signature | category: process_creation, product: windows |
-| `persistence_run_key.yml` | `5f0f2c1e-artex-0005` | Persistence via Run Key, Service, Cron or Systemd Unit | `PERSISTENCE` | T1547.001, T1543.003 (engine also maps T1053.005, T1053.003) | signature | category: registry_set, product: windows |
-| `scan_burst.yml` | `5f0f2c1e-artex-0006` | High-Velocity Network Scan Burst | `SCAN_BURST` | T1046, T1595.002 | behavioural | category: firewall |
-| `tool_chain.yml` | `5f0f2c1e-artex-0007` | Agentic Tool-Chain Sequence Recon to Exploit to Exec to C2 | `TOOL_CHAIN` | T1595.002, T1190 (engine also maps T1078, T1071.001) | behavioural | product: suricata, service: eve |
-| `c2_outbound.yml` | `5f0f2c1e-artex-0008` | Short Outbound Flow to Non-Standard Port | `C2_OUTBOUND` | T1071.001, T1571 (engine also maps T1105) | behavioural | product: suricata, service: eve |
-| `credential_burst.yml` | `5f0f2c1e-artex-0009` | Credential Spraying Burst | `CREDENTIAL_BURST` | T1110.003 (engine also maps T1078.004) | behavioural | product: linux, service: auth |
+| `aof_user_agent.yml` | `9cfa957f-0e4b-5ffa-900c-34d7c7ed7652` | Potential Agentic Offensive Framework User Agent | `AOF_USER_AGENT` | T1595.002 | signature | category: webserver, product: suricata |
+| `web_shell_drop.yml` | `6bb8bbf8-8aa4-5b6f-acda-9ca7e8e4070f` | Web Shell Drop via certutil -decode or Base64 Pipe | `WEB_SHELL_DROP` | T1505.003, T1140 (engine also maps T1105) | signature | category: process_creation, product: windows |
+| `webshell_child_process.yml` | `a43cd67c-f6a6-5d17-aca6-dfb0d4d88774` | Web Server Process Spawning Shell or Certutil | `WEBSHELL_CHILD_PROCESS` | T1505.003, T1059.001, T1059.003, T1059.004 | signature | category: process_creation, product: windows |
+| `encoded_powershell.yml` | `7ac5cdb1-39ee-5c43-8524-a4ded3daea94` | Encoded PowerShell Execution | `ENCODED_POWERSHELL` | T1059.001, T1140 | signature | category: process_creation, product: windows |
+| `persistence_run_key.yml` | `63f1c6b8-59e6-5517-af03-896005e64c7e` | Persistence via Run Key, Service, Cron or Systemd Unit | `PERSISTENCE` | T1547.001, T1543.003 (engine also maps T1053.005, T1053.003) | signature | category: registry_set, product: windows |
+| `scan_burst.yml` | `a693756f-3627-5cc5-8c7c-130814e558bf` | High-Velocity Network Scan Burst | `SCAN_BURST` | T1046, T1595.002 | behavioural | category: firewall |
+| `tool_chain.yml` | `c7e9c909-c530-5a8d-a58d-2ba0c7cbe73a` | Agentic Tool-Chain Sequence Recon to Exploit to Exec to C2 | `TOOL_CHAIN` | T1595.002, T1190 (engine also maps T1078, T1071.001) | behavioural | product: suricata, service: eve |
+| `c2_outbound.yml` | `9c667f98-33d9-590e-bd30-47a42d58da77` | Short Outbound Flow to Non-Standard Port | `C2_OUTBOUND` | T1071.001, T1571 (engine also maps T1105) | behavioural | product: suricata, service: eve |
+| `credential_burst.yml` | `ae9510be-e830-5147-9126-ec70f53ce878` | Credential Spraying Burst | `CREDENTIAL_BURST` | T1110.003 (engine also maps T1078.004) | behavioural | product: linux, service: auth |
 
 The engine rule IDs and layer assignment match `engine/attck.py`
 (`SIGNATURE_RULES`, `BEHAVIOURAL_RULES`, `RULE_TECHNIQUES`). The ATT&CK column

@@ -14,9 +14,7 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
 import shutil
-import signal
 import socket
 import subprocess
 import sys
@@ -184,6 +182,20 @@ def run_one(scenario: str, evidence_root: Path) -> dict:
     return {"scenario": scenario, "events": len(events), "gt": gt, "eval": ev}
 
 
+def merge_results(existing: list[dict], results: list[dict]) -> list[dict]:
+    """Merge a new run's per-scenario results into an existing run_results.json list.
+
+    Results are keyed by scenario name so a subset run (--scenarios S4_spoofed_ua) keeps the
+    other scenarios' entries instead of overwriting the full-run file. Output is ordered by
+    the canonical SCENARIOS order, then by scenario name for anything unknown.
+    """
+    by_scenario = {r["scenario"]: r for r in existing if isinstance(r, dict) and "scenario" in r}
+    for r in results:
+        by_scenario[r["scenario"]] = r
+    order = {s: i for i, s in enumerate(agent.SCENARIOS)}
+    return sorted(by_scenario.values(), key=lambda r: (order.get(r["scenario"], len(order)), r["scenario"]))
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--scenarios", default=",".join(agent.SCENARIOS))
@@ -197,7 +209,19 @@ def main() -> None:
         results.append(r)
         ev = r["eval"]
         print(f"    events={r['events']} tp={ev['tp_rules']} fn={ev['fn_rules']} fp={ev['fp_rules']} forbidden={ev['forbidden_hit']} ttd={ev['time_to_detect_s']}", flush=True)
-    (evidence_root / "run_results.json").write_text(json.dumps(results, indent=2), encoding="utf-8")
+    results_path = evidence_root / "run_results.json"
+    existing: list[dict] = []
+    if results_path.is_file():
+        try:
+            loaded = json.loads(results_path.read_text(encoding="utf-8"))
+            if isinstance(loaded, list):
+                existing = loaded
+        except (ValueError, OSError):
+            existing = []
+    merged = merge_results(existing, results)
+    results_path.write_text(json.dumps(merged, indent=2), encoding="utf-8")
+    if len(results) < len(agent.SCENARIOS):
+        print(f"[i] wrote {results_path} with {len(merged)} scenario(s) (subset run merged with existing results)", flush=True)
 
 
 if __name__ == "__main__":

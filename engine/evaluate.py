@@ -9,7 +9,7 @@ import argparse
 import json
 from pathlib import Path
 
-from .attck import ALL_RULES, BEHAVIOURAL_RULES, SIGNATURE_RULES
+from .attck import BEHAVIOURAL_RULES, SIGNATURE_RULES
 
 
 def _load(p: Path, default=None):

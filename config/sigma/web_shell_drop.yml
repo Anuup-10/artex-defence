@@ -1,5 +1,5 @@
 title: Web Shell Drop via certutil -decode or Base64 Pipe
-id: 5f0f2c1e-artex-0002
+id: 6bb8bbf8-8aa4-5b6f-acda-9ca7e8e4070f
 status: experimental
 description: Command line decodes a payload into a web-accessible directory (ARTEX/Unit 42 pattern).
 author: ARTEX Behavioural IDS (FYP)

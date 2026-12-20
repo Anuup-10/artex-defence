@@ -1,5 +1,5 @@
 title: High-Velocity Network Scan Burst
-id: 5f0f2c1e-artex-0006
+id: a693756f-3627-5cc5-8c7c-130814e558bf
 status: experimental
 description: One source contacts many ports/hosts in a short window, or SYN-only bursts consistent with automated recon.
 author: ARTEX Behavioural IDS (FYP)

@@ -21,7 +21,8 @@ TECHNIQUES: dict[str, dict[str, str]] = {
     "T1595.002": {"name": "Active Scanning: Vulnerability Scanning", "tactic": "Reconnaissance"},
 }
 
-# Rule -> techniques it reports on. Used by evaluation for technique coverage.
+# Rule -> techniques it reports on. Used by signature/behavioural findings for ATT&CK mapping
+# and reported per scenario in summary.json (by_technique).
 RULE_TECHNIQUES: dict[str, list[str]] = {
     "AOF_USER_AGENT": ["T1595.002"],
     "SCAN_BURST": ["T1046", "T1595.002"],

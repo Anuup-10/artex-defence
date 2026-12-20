@@ -43,7 +43,7 @@ The lab is a self-contained, offline environment built on a Windows 11 host runn
 | Kali VM address | 192.168.80.128 (user `kali`, key `D:\FYP\context\artex-fyp\keys\kali_lab`) |
 | Scenario traffic | loopback only: `127.0.0.1` (source and destination) |
 | Mock web server | `127.0.0.1:8080` (`mock_agent/lab_server.py`) |
-| C2 listener | `127.0.0.1:4444`: the runner starts an in-process listener bound to `127.0.0.1:4444`; the standalone `mock_agent/c2_listener.py` stub binds `0.0.0.0:4444`, so prefer the runner or run it only inside the isolated VM |
+| C2 listener | `127.0.0.1:4444`: the runner starts an in-process listener bound to `127.0.0.1:4444`; the standalone `mock_agent/c2_listener.py` stub also binds `127.0.0.1:4444` by default (`--host` overrides) |
 | Sensor tooling | tcpdump (capture), Suricata 8.0.8 (offline pcap replay with `config/suricata/lab.rules`); native Windows 11 uses Wireshark `dumpcap.exe` + Suricata for Windows |
 | Engine | Python 3.11+, standard library only |
 
@@ -123,9 +123,9 @@ Notes:
 
 ## 6. Isolation and ethics statement
 
-- **No external traffic.** All scenario traffic is between processes on the Kali VM's loopback interface (`127.0.0.1`). The mock agent's `--target` defaults to `127.0.0.1` and the runner always passes `127.0.0.1`; the mock agent is designed to contact only `--target` (and the C2 port on the same target). Note that `--target` is not validated in code, so run the mock agent only inside the isolated lab VM.
+- **No external traffic.** All scenario traffic is between processes on the Kali VM's loopback interface (`127.0.0.1`). The mock agent's `--target` defaults to `127.0.0.1` and the runner always passes `127.0.0.1`; the mock agent contacts only `--target` (and the C2 port on the same target). `--target` is validated in code: it must be a loopback or private (RFC 1918) IP literal, so hostnames and public addresses are rejected before any connection is made.
 - **Private network only.** The Kali VM sits on VMware VMnet8 NAT (192.168.80.0/24). SSH from the host is over this private subnet using the dedicated lab key; no port forwarding to the internet is configured.
 - **No real offensive tooling or malware.** The mock agent is pure Python (sockets, `urllib`) that replays documented TTPs. The "vulnerable" server is inert: `/vuln/exec` echoes the `cmd` parameter and never executes it; `/vuln/upload` writes the body under `mock_agent/_uploads/` and the file is never executed.
-- **C2 listener is a stub.** It accepts TCP connections, logs the payload and replies `OK`; it sends no commands. The runner's in-process listener binds `127.0.0.1:4444`; the standalone `mock_agent/c2_listener.py` binds `0.0.0.0:4444`.
+- **C2 listener is a stub.** It accepts TCP connections, logs the payload and replies `OK`; it sends no commands. The runner's in-process listener binds `127.0.0.1:4444`; the standalone `mock_agent/c2_listener.py` binds `127.0.0.1:4444` by default (`--host` overrides).
 - **Snapshots.** Take a VMware snapshot of the Kali VM before changing packages or Suricata configuration, and revert if needed.
 - **Secrets.** The lab SSH private key stays on the host at `D:\FYP\context\artex-fyp\keys\kali_lab` and is excluded from version control by `.gitignore`.

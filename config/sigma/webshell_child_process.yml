@@ -1,5 +1,5 @@
 title: Web Server Process Spawning Shell or Certutil
-id: 5f0f2c1e-artex-0003
+id: a43cd67c-f6a6-5d17-aca6-dfb0d4d88774
 status: experimental
 description: Apache/nginx/w3wp/php-cgi spawning cmd, powershell, sh, certutil or curl (web shell execution).
 author: ARTEX Behavioural IDS (FYP)

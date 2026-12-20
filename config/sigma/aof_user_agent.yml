@@ -1,5 +1,5 @@
 title: Potential Agentic Offensive Framework User Agent
-id: 5f0f2c1e-artex-0001
+id: 9cfa957f-0e4b-5ffa-900c-34d7c7ed7652
 status: experimental
 description: Detects User-Agent strings published for ARTEX and related agentic offensive frameworks.
 author: ARTEX Behavioural IDS (FYP)

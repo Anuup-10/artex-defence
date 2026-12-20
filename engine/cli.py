@@ -7,7 +7,6 @@ import sys
 from pathlib import Path
 
 from . import __version__
-from .attck import ALL_RULES, BEHAVIOURAL_RULES, SIGNATURE_RULES
 from .behaviour import DEFAULTS, detect_behaviour
 from .correlate import correlate
 from .ingest import load_events

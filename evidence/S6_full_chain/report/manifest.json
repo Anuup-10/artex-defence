@@ -1,24 +1,26 @@
 {
-  "generated_utc": "2026-12-20T12:15:51Z",
+  "generated_utc": "2026-12-20T15:33:39Z",
   "meta": {
     "events": 137,
+    "input": "evidence/S6_full_chain/raw",
+    "layers": "both",
     "scenario": "S6_full_chain"
   },
   "artifacts": [
     {
       "file": "alerts.json",
-      "bytes": 44164,
-      "sha256": "a2ead1e97c86fa44fd363cff1aff888f7878e97a12d152116d5a8a51e0e31584"
+      "bytes": 44148,
+      "sha256": "96f7040f0c0289a18234d8111d5ebc425b0617ef16fda43c4e2244257f518300"
     },
     {
       "file": "incidents.json",
-      "bytes": 85409,
-      "sha256": "c76e2c14293d5781551f76b5a7f8bee8a9bf0e765930cfb70fbc36531ad63007"
+      "bytes": 86356,
+      "sha256": "8dac3a08e4f1ad1b2c22db048e64ffecc95ac3c32d5ea387a20cbd440681d7e4"
     },
     {
       "file": "summary.json",
-      "bytes": 2792,
-      "sha256": "fcb96a0b3a330b6e7a7b9c6eb1b96f579f8eab32df57f9a7d36a5428e398b232"
+      "bytes": 2954,
+      "sha256": "d59250b8cf667990c0842e9f6c401180d5e7e9776ca367bcc4b8caed9e4b3fa5"
     },
     {
       "file": "timeline.csv",
@@ -27,13 +29,13 @@
     },
     {
       "file": "iocs.csv",
-      "bytes": 1518,
-      "sha256": "6b1819fd56eb4447829008b79fa0e0c7112258685f1e7ced01210cecda4b3930"
+      "bytes": 1506,
+      "sha256": "9fe7862135b60f521f69c415d5b04be5d4d6238349444aec685421e629c0cc00"
     },
     {
       "file": "report.html",
-      "bytes": 26752,
-      "sha256": "3ab9bc556715f7abf604f623893e403c473ed72c967db3bf9356b3a23c52c466"
+      "bytes": 26743,
+      "sha256": "5ffb40d12353d442b8deddf98c9a8cbbf7fdbe173c726eafe893b0a953263945"
     }
   ],
   "limitations": [

@@ -1,5 +1,5 @@
 title: Agentic Tool-Chain Sequence Recon to Exploit to Exec to C2
-id: 5f0f2c1e-artex-0007
+id: c7e9c909-c530-5a8d-a58d-2ba0c7cbe73a
 status: experimental
 description: One actor moves through recon, exploit and execution stages inside a short window (machine-speed intrusion).
 author: ARTEX Behavioural IDS (FYP)

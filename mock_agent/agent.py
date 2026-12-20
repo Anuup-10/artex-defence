@@ -1,21 +1,22 @@
 """Deterministic mock agentic offensive framework (ARTEX-style) for the isolated lab.
 
 Replays documented ARTEX TTPs against the lab target and writes ground-truth labels.
-It never contacts any host other than --target (must be a loopback or private lab address).
+It never contacts any host other than --target (enforced: --target must be a loopback or private lab IP literal).
 
 Scenarios:
   S1_benign          normal browsing with a browser UA, slow
   S2_plain_scan      TCP connect scan of many ports, no HTTP UA (behavioural only)
   S3_artex_ua_scan   connect scan + HTTP requests with ARTEX User-Agent
   S4_spoofed_ua      same as S3 but with a normal browser User-Agent (key evasion test)
-  S5_webshell_drop   upload of a PHP web shell via POST + simulated certutil decode command
-  S6_full_chain      scan -> exploit -> auth -> C2 callback on port 4444
+  S5_webshell_drop   upload of a PHP web shell via POST + emulated certutil decode command
+  S6_full_chain      scan -> exploit -> web shell upload/access -> C2 callback on port 4444
   S7_low_and_slow    one port every 5 s (expected to evade velocity thresholds)
   S8_rate_limited    spoofed UA, one HTTP request every 4 s (expected to evade)
 """
 from __future__ import annotations
 
 import argparse
+import ipaddress
 import json
 import socket
 import time
@@ -28,9 +29,23 @@ HERE = Path(__file__).resolve().parent
 BROWSER_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
 ARTEX_UA = "artex-agent/0.9 (planner-worker; linux/amd64)"
 ARTEX_ENRICH_UA = "artex-enrich/1.0"
-NORMAL_UA_OLD = "Mozilla/5.0 (compatible; MSIE 10.0; Windows NT 6.1)"
 
 SCENARIOS = ["S1_benign", "S2_plain_scan", "S3_artex_ua_scan", "S4_spoofed_ua", "S5_webshell_drop", "S6_full_chain", "S7_low_and_slow", "S8_rate_limited"]
+
+
+def validate_target(target: str) -> str:
+    """Enforce the lab rule: --target must be a loopback or private (RFC 1918) IP literal.
+
+    Hostnames are rejected so the check cannot be bypassed by DNS resolution, and the
+    mock agent can only ever contact the isolated lab subnet or loopback.
+    """
+    try:
+        ip = ipaddress.ip_address(target)
+    except ValueError:
+        raise SystemExit(f"--target must be a loopback or private IP literal, got {target!r}")
+    if not (ip.is_loopback or (ip.is_private and not ip.is_unspecified)):
+        raise SystemExit(f"--target must be a loopback or private IP address, got {target!r}")
+    return str(ip)
 
 
 def http(url: str, ua: str, method: str = "GET", data: bytes | None = None, timeout: float = 5.0) -> int:
@@ -204,7 +219,8 @@ def main() -> None:
     ap.add_argument("--out", default="ground_truth")
     ap.add_argument("--endpoint-log", default="")
     a = ap.parse_args()
-    gt = run(a.scenario, a.target, a.port, Path(a.out), a.c2_port, Path(a.endpoint_log) if a.endpoint_log else None)
+    target = validate_target(a.target)
+    gt = run(a.scenario, target, a.port, Path(a.out), a.c2_port, Path(a.endpoint_log) if a.endpoint_log else None)
     print(json.dumps({"scenario": gt["scenario"], "expected_rules": gt["expected_rules"], "duration_s": round(gt["end_ts"] - gt["start_ts"], 1)}))
 
 

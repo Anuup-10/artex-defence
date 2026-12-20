@@ -26,12 +26,11 @@ AOF_UA_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
 ]
 
 _WEB_SERVER = re.compile(r"(apache2?|httpd|nginx|w3wp\.exe|php-cgi|php-fpm|tomcat|java\.exe|iisexpress)", re.I)
-_SHELL = re.compile(r"(cmd\.exe|powershell(\.exe)?|pwsh(\.exe)?|/bin/(ba)?sh|sh$|certutil(\.exe)?|curl(\.exe)?|wget|bitsadmin(\.exe)?|mshta(\.exe)?)", re.I)
 _SHELL_STRICT = re.compile(r"(cmd\.exe|powershell(\.exe)?|pwsh(\.exe)?|/bin/(?:ba|da|z)?sh|(?:^|/)sh$|certutil(\.exe)?|curl(\.exe)?|wget|bitsadmin(\.exe)?|mshta(\.exe)?)", re.I)
 
 _CERTUTIL_DECODE = re.compile(r"certutil(?:\.exe)?\s+(?:-[a-z]+ )*-decode", re.I)
 _BASE64_DECODE = re.compile(r"base64\s+(?:-d|--decode)\b", re.I)
-_ECHO_TO_WEBROOT = re.compile(r"(echo|printf)\b[^|;&]*\|\s*(?:base64\s+-d\s*\|\s*)?(?:sudo\s+)?(?:tee\s+|cat\s*>\s*)?[^\s]*(?:/var/www|/usr/share/nginx|/srv/www|/var/www/html|wwwroot|/var/www/html/uploads)", re.I)
+_ECHO_TO_WEBROOT = re.compile(r"(echo|printf)\b[^|;&]*\|\s*(?:base64\s+-d\s*\|\s*)?(?:sudo\s+)?(?:tee\s+|cat\s*>\s*)?[^\s]*(?:/var/www|/usr/share/nginx|/srv/www|wwwroot)", re.I)
 _ECHO_TO_FILE = re.compile(r"(echo|printf)\b[^|;&]*\|\s*base64\s+-d\s*>\s*\S+", re.I)
 
 _PS_ENCODED = re.compile(r"powershell(?:\.exe)?\b[^\n]*\s-(?:e|en|enc|encod|encode|encoded|encodedc|encodedco|encodedcom|encodedcomm|encodedcomma|encodedcomman|encodedcommand)\b", re.I)
@@ -45,7 +44,6 @@ _SERVICE_CMD = re.compile(r"\b(sc(?:\.exe)?\s+create|New-Service\b|reg\s+add\s+.
 _CRON_EDIT = re.compile(r"(/etc/cron|/var/spool/cron|crontab\s+-|\b(crontab\s+-\w*\s*\|)|>>\s*/etc/cron)", re.I)
 _SYSTEMD = re.compile(r"(/etc/systemd/system/|systemctl\s+enable\s+|\.service\b.*(ExecStart|WantedBy))", re.I)
 _SUSPICIOUS_PATH = re.compile(r"(/tmp/|/dev/shm/|/var/tmp/|/home/[^/\s]+/|\\users\\public\\|\\appdata\\|\\temp\\|\\programdata\\|\\windows\\temp\\)", re.I)
-_PERSIST_HINT = re.compile(r"(artex|scope|antifox|backdoor|persist|update\.sh|agent)", re.I)
 
 
 def _ev_dict(e: Event) -> dict:

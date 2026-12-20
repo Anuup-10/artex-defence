@@ -1,6 +1,8 @@
 {
   "meta": {
     "events": 137,
+    "input": "evidence/S6_full_chain/raw",
+    "layers": "both",
     "scenario": "S6_full_chain"
   },
   "summary": {

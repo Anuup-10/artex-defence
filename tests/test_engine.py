@@ -192,8 +192,8 @@ class BehaviourTests(unittest.TestCase):
         self.assertFalse(any(x.rule == "TOOL_CHAIN" for x in f))
 
     def test_tool_chain_endpoint_merged_via_inventory(self):
-        # network actor 10.0.0.5: RECON + EXPLOIT; endpoint host LAB-WEB maps to 10.0.0.9? No -
-        # the map attributes endpoint stages to the actor IP that the sensor sees (10.0.0.5).
+        # network actor 10.0.0.5: RECON + EXPLOIT; endpoint host LAB-WEB maps to 10.0.0.5 so its
+        # EXEC stage merges with the network stages and completes the chain
         evs = []
         evs += [flow(1000 + i * 0.05, "10.0.0.5", "10.0.0.9", 1 + i, syn_only=True) for i in range(40)]
         for i in range(12):
@@ -206,11 +206,81 @@ class BehaviourTests(unittest.TestCase):
         chains = [x for x in f if x.rule == "TOOL_CHAIN"]
         self.assertEqual(len(chains), 1)
         self.assertEqual(chains[0].actor, "10.0.0.5")
+        # the sliding-window state machine fires as soon as the chain is complete (RECON+EXPLOIT+EXEC)
         self.assertIn("RECON", chains[0].summary)
-        self.assertIn("C2", chains[0].summary)
+        self.assertIn("EXPLOIT", chains[0].summary)
+        self.assertIn("EXEC", chains[0].summary)
+        self.assertEqual(chains[0].ts, 1010)
         # without the inventory map the endpoint host is a separate actor and cannot form the chain
         f2 = detect_behaviour(evs, host_ip_map={})
         self.assertFalse(any(x.rule == "TOOL_CHAIN" for x in f2))
+
+    def test_tool_chain_endpoint_c2_merged_via_inventory(self):
+        # network RECON + EXPLOIT and an endpoint-only C2 netconnect attributed through the map
+        evs = []
+        evs += [flow(1000 + i * 0.05, "10.0.0.5", "10.0.0.9", 1 + i, syn_only=True) for i in range(40)]
+        for i in range(12):
+            evs.append(http(1004 + i * 0.05, "10.0.0.5", "10.0.0.9", url=f"/admin/{i}.php", ua="Mozilla/5.0", status=404))
+        evs.append(http(1006, "10.0.0.5", "10.0.0.9", url="/vuln/exec?cmd=id", ua="Mozilla/5.0", status=200))
+        evs.append(Event(ts=1020, source="sysmon", kind="netconnect", hostname="LAB-WEB", image="/usr/bin/curl", dest_ip="10.0.0.9", dest_port=4444))
+        f = detect_behaviour(evs, host_ip_map={"LAB-WEB": "10.0.0.5"})
+        chains = [x for x in f if x.rule == "TOOL_CHAIN"]
+        self.assertEqual(len(chains), 1)
+        self.assertIn("C2", chains[0].summary)
+        self.assertEqual(chains[0].ts, 1020)
+
+    def test_tool_chain_sliding_window_ignores_old_recon(self):
+        # CR-03: an early RECON stage from long ago must not suppress a later, tight chain
+        evs = []
+        evs += [flow(1000 + i * 0.05, "10.0.0.5", "10.0.0.9", 1 + i, syn_only=True) for i in range(40)]  # RECON at ~1002
+        evs.append(Event(ts=2900, source="auth", kind="logon", src_ip="10.0.0.5", user="admin", success=True))  # EXEC
+        for i in range(12):
+            evs.append(http(3000 + i * 0.05, "10.0.0.5", "10.0.0.9", url=f"/admin/{i}.php", ua="Mozilla/5.0", status=404))
+        evs.append(http(3002, "10.0.0.5", "10.0.0.9", url="/vuln/exec?cmd=id", ua="Mozilla/5.0", status=200))  # EXPLOIT
+        evs.append(Event(ts=3003, source="sysmon", kind="netconnect", hostname="LAB-WEB", image="/usr/bin/curl", dest_ip="10.0.0.9", dest_port=4444))  # C2
+        chains = [x for x in detect_behaviour(evs, host_ip_map={"LAB-WEB": "10.0.0.5"}) if x.rule == "TOOL_CHAIN"]
+        self.assertEqual(len(chains), 1)
+        self.assertEqual(chains[0].ts, 3003)
+        self.assertNotIn("RECON", chains[0].summary)  # the RECON at ~1002 is outside chain_window (300 s)
+        self.assertIn("EXEC", chains[0].summary)
+        self.assertIn("EXPLOIT", chains[0].summary)
+        self.assertIn("C2", chains[0].summary)
+
+    def test_tool_chain_outside_window_negative(self):
+        evs = []
+        evs += [flow(1000 + i * 0.05, "10.0.0.5", "10.0.0.9", 1 + i, syn_only=True) for i in range(40)]
+        evs.append(Event(ts=1400, source="auth", kind="logon", src_ip="10.0.0.5", user="admin", success=True))
+        for i in range(12):
+            evs.append(http(2000 + i * 0.05, "10.0.0.5", "10.0.0.9", url=f"/admin/{i}.php", ua="Mozilla/5.0", status=404))
+        evs.append(http(2002, "10.0.0.5", "10.0.0.9", url="/vuln/exec?cmd=id", ua="Mozilla/5.0", status=200))
+        self.assertFalse(any(x.rule == "TOOL_CHAIN" for x in detect_behaviour(evs)))
+
+    def test_http_error_ratio_is_configurable(self):
+        # CR-01: the EXPLOIT stage threshold comes from config, not a hard-coded constant
+        evs = []
+        evs += [flow(1000 + i * 0.05, "10.0.0.5", "10.0.0.9", 1 + i, syn_only=True) for i in range(40)]
+        # 2 errors then 1 success: error ratio 2/3 = 0.667; with threshold 0.9 the EXPLOIT stage never forms
+        evs.append(http(1004.0, "10.0.0.5", "10.0.0.9", url="/admin/a.php", ua="Mozilla/5.0", status=404))
+        evs.append(http(1004.1, "10.0.0.5", "10.0.0.9", url="/admin/b.php", ua="Mozilla/5.0", status=404))
+        for i in range(8):
+            evs.append(http(1004.2 + i * 0.05, "10.0.0.5", "10.0.0.9", url=f"/admin/c{i}.php", ua="Mozilla/5.0", status=404))
+        evs.append(http(1006, "10.0.0.5", "10.0.0.9", url="/vuln/exec?cmd=id", ua="Mozilla/5.0", status=200))
+        evs.append(Event(ts=1008, source="auth", kind="logon", src_ip="10.0.0.5", user="admin", success=True))
+        self.assertTrue(any(x.rule == "TOOL_CHAIN" for x in detect_behaviour(evs)))
+        self.assertFalse(any(x.rule == "TOOL_CHAIN" for x in detect_behaviour(evs, {"http_error_ratio": 0.95})))
+
+    def test_credential_burst_resets_after_silence_window(self):
+        # CR-04: a second spraying campaign after a quiet cred_window_s is reported again
+        evs = [Event(ts=1000 + i, source="auth", kind="logon", src_ip="10.0.0.5", user=f"user{i % 4}", success=False) for i in range(12)]
+        evs += [Event(ts=2000 + i, source="auth", kind="logon", src_ip="10.0.0.5", user=f"user{i % 4}", success=False) for i in range(12)]
+        creds = [f for f in detect_behaviour(evs) if f.rule == "CREDENTIAL_BURST"]
+        self.assertEqual([c.ts for c in creds], [1009, 2009])  # 10th failure of each campaign
+
+    def test_credential_burst_continuous_campaign_is_one_finding(self):
+        # failures every 5 s keep the burst alive; it must not re-fire every cred_window_s
+        evs = [Event(ts=1000 + i * 5, source="auth", kind="logon", src_ip="10.0.0.5", user="bob", success=False) for i in range(60)]
+        creds = [f for f in detect_behaviour(evs) if f.rule == "CREDENTIAL_BURST"]
+        self.assertEqual(len(creds), 1)
 
     def test_no_alerts_on_empty(self):
         self.assertEqual(detect_signature([]), [])

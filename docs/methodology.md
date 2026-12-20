@@ -79,13 +79,11 @@ Default tunables (`DEFAULTS`, all overridable through the `--config` JSON of `en
 | `scan_z` | 3.0 | EWMA z-score threshold for the per-second flow rate |
 | `ewma_alpha` | 0.2 | EWMA smoothing factor |
 | `c2_min_flows` | 2 | Minimum short flows to the same (src, dst, port) before `C2_OUTBOUND` fires |
-| `c2_min_ports` | 4 | Defined in `DEFAULTS`; **not referenced** in the detection code |
-| `c2_min_duration_s` | 1.0 | Defined in `DEFAULTS`; **not referenced** in the detection code |
 | `c2_max_bytes` | 20000 | Maximum bytes_tx + bytes_rx for a flow to count as "short" |
 | `cred_fail_threshold` | 10 | Failed logons from one source IP within the window |
 | `cred_window_s` | 60.0 | Credential-burst sliding window (seconds) |
-| `chain_window_s` | 300.0 | Maximum span of the RECON -> EXPLOIT -> EXEC -> C2 sequence (seconds) |
-| `http_error_ratio` | 0.5 | Defined in `DEFAULTS`; the code uses a fixed 0.3 error-ratio threshold for the EXPLOIT stage |
+| `chain_window_s` | 300.0 | Sliding window of the RECON -> EXPLOIT -> EXEC -> C2 sequence (seconds) |
+| `http_error_ratio` | 0.3 | HTTP error ratio (status in 400, 401, 403, 404, 500, 502, 503) required for the EXPLOIT stage |
 | `host_ip_map` | `{"kali-lab": "127.0.0.1"}` | Asset inventory: endpoint hostname -> network actor IP |
 
 Constant `NON_STANDARD_C2_PORTS = {4444, 4445, 1337, 31337, 8081, 8443, 9001, 6667, 5555, 12345, 54321}`. Constant `SHELL_UA` substrings: `curl/`, `wget/`, `python-requests`, `python-urllib`, `go-http-client`, `powershell`, `netcat`, `ncat`, `mozilla/5.0 (compatible; msie`, `libwww-perl`.
@@ -131,7 +129,7 @@ Two branches, both keyed by `(src_ip, dest_ip, dest_port)` and emitting at most 
 
 #### 3.2.3 `CREDENTIAL_BURST` - failed logon velocity
 
-Events considered: `kind == "logon"` with `success == False` and a non-empty `src_ip` (populated by `events_from_auth_log` from sshd `Failed password`/`publickey`/`none` lines). Per source IP, failed logons are kept in a deque pruned to `cred_window_s` (60 s). When the deque reaches `cred_fail_threshold` (10) the rule fires once per source IP (`cred_emitted`), reporting the number of failures and distinct usernames in the window. Key `cred|<src_ip>`.
+Events considered: `kind == "logon"` with `success == False` and a non-empty `src_ip` (populated by `events_from_auth_log` from sshd `Failed password`/`publickey`/`none` lines). Per source IP, failed logons are kept in a deque pruned to `cred_window_s` (60 s). When the deque reaches `cred_fail_threshold` (10) the rule fires once per source IP (`cred_emitted`), reporting the number of failures and distinct usernames in the window. The rule re-arms only after the source has been silent (no failed logon) for a full `cred_window_s`, so a second spraying campaign from the same IP later in the log is reported again while a continuous campaign produces one finding. Key `cred|<src_ip>`.
 
 Note: the current scenario runner does not generate an `auth.log`, so `CREDENTIAL_BURST` is covered by unit tests (`test_credential_burst`, `test_credential_burst_negative`) and by the parser, not by the S1-S8 corpus.
 
@@ -142,11 +140,11 @@ Stages: **RECON -> EXPLOIT -> EXEC -> C2**, per actor (source IP for network sta
 | Stage | Network-side trigger | Endpoint-side trigger |
 |---|---|---|
 | RECON | >= 20 flows from the source across >= 10 distinct ports within `window_s` (60 s) | - |
-| EXPLOIT | >= 10 HTTP requests from the source within 60 s, error ratio (status in 400, 401, 403, 404, 500, 502, 503) >= 0.3, and the current response is 200, 201, 204, 301 or 302 | - |
+| EXPLOIT | >= 10 HTTP requests from the source within 60 s, error ratio (status in 400, 401, 403, 404, 500, 502, 503) >= `http_error_ratio` (0.3), and the current response is 200, 201, 204, 301 or 302 | - |
 | EXEC | successful `logon` from the source (auth log `Accepted ...`) | `process` event whose command line contains `certutil`, `powershell`, `cmd.exe`, `curl`, `wget`, `netcat`, `ncat` or `nc ` |
 | C2 | - | `netconnect` event whose `dest_port` is in `NON_STANDARD_C2_PORTS`, or whose image contains `curl`, `powershell`, `cmd.exe`, `nc`, `ncat` or `python` |
 
-A `TOOL_CHAIN` finding fires for an actor when **>= 3 distinct stages** are present, or when **RECON + EXPLOIT + EXEC** are all present, and the span `max(ts) - min(ts)` over all stage events is `<= chain_window_s` (300 s). The finding timestamp is the latest stage timestamp, the summary lists the stage order, and up to 60 stage events are attached as evidence. Key `chain|<actor>`.
+A `TOOL_CHAIN` finding fires for an actor at the first stage event where at least **3 distinct stages** are present, or **RECON + EXPLOIT + EXEC** are all present, inside a sliding `chain_window_s` (300 s) ending at that event: the actor's combined stage events are walked in time order and only stages within `[t - chain_window_s, t]` are counted, so an old RECON stage cannot suppress a later, tight chain. The finding timestamp is that triggering stage event, the summary lists the stage order within the window, and up to 60 stage events are attached as evidence. Key `chain|<actor>`.
 
 ### 3.3 Correlation and risk scoring (`engine/correlate.py`)
 
@@ -155,7 +153,7 @@ A `TOOL_CHAIN` finding fires for an actor when **>= 3 distinct stages** are pres
 - **Severity bands.** `CRITICAL >= 85`, `HIGH >= 60`, `MEDIUM >= 35`, otherwise `LOW`.
 - **Incident ID.** `INC-<start UTC as YYYYMMDDTHHMMSSZ>-<sha256(first actor)[:6]>`.
 - **Worked examples from the recorded run** (`evidence/S*/report/incidents.json`): S2 has one incident with only `SCAN_BURST` (30) = 30, band LOW; S3 has `AOF_USER_AGENT` (40) + `SCAN_BURST` (30) = 70, band HIGH; S4 has only `SCAN_BURST` (30) = 30, band LOW; S5 has `WEB_SHELL_DROP` (80) + `WEBSHELL_CHILD_PROCESS` (70) + `PERSISTENCE` (60) = 210, capped at 100, band CRITICAL; S6 has all seven rules (`AOF_USER_AGENT`, `C2_OUTBOUND` 75, `PERSISTENCE`, `SCAN_BURST`, `TOOL_CHAIN` 90, `WEBSHELL_CHILD_PROCESS`, `WEB_SHELL_DROP`), well above 100, capped at 100, band CRITICAL. S1, S7 and S8 produce no alerts and therefore no incidents.
-- **Timeline.** Events in `[start - 60 s, end + 60 s]` whose `src_ip`, `dest_ip` or `hostname` is in the cluster's actors or related indicators, sorted by time and capped at 500 rows.
+- **Timeline.** Events in `[start - 60 s, end + 60 s]` whose `src_ip`, `dest_ip` or `hostname` is in the cluster's actors or related indicators, sorted by time and capped at 500 rows. The HTML report renders every row of the (500-row capped) timeline, and `iocs.csv` records `first_seen_utc` as the earliest timestamp across all evidence for that IOC (not the first one encountered).
 - **Title.** Rule-driven summary, e.g. `Agentic intrusion chain from <actor>: scan, exploit, web shell and outbound C2` when `TOOL_CHAIN` co-occurs with `WEB_SHELL_DROP`/`WEBSHELL_CHILD_PROCESS`.
 - **Deduplication.** Before correlation, `engine/cli.py` keeps one finding per `(rule, key)` (first by `(ts, rule, actor)`), so the same User-Agent seen in both Suricata and the access log produces a single finding.
 - **Reports.** `engine/report.py` writes `alerts.json`, `incidents.json`, `summary.json`, `timeline.csv`, `iocs.csv` (with SHA-256 per IOC, CSV formula injection protection), a self-contained escaped `report.html` and `manifest.json` (SHA-256 and byte size of each artefact). `LIMITATIONS` is embedded in `summary.json`, `manifest.json` and `report.html`.

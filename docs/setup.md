@@ -6,22 +6,19 @@ The Python detection engine, the mock agent and the unit tests are pure standard
 
 ## 1. Clone the repository
 
-The repository is hosted as a **private** GitHub repository named `artex-defence`.
-
-- Collaborators must be added to the repository by its owner before they can clone it.
-- Authenticate with the GitHub CLI (`gh auth login`) or use a GitHub personal access token (PAT) with read access to the repository when Git prompts for a password.
+The repository is a public GitHub repository at `https://github.com/Anuup-10/artex-defence`. Cloning needs no authentication.
 
 Linux (and WSL2):
 
 ```bash
-git clone https://github.com/<your-user>/artex-defence.git
+git clone https://github.com/Anuup-10/artex-defence.git
 cd artex-defence
 ```
 
 Windows (PowerShell):
 
 ```powershell
-git clone https://github.com/<your-user>/artex-defence.git
+git clone https://github.com/Anuup-10/artex-defence.git
 cd artex-defence
 ```
 
@@ -186,11 +183,11 @@ All commands run from the repository root. Use `python3` on Linux and `py -3` (o
 | Engine, signature layer only | `python3 -m engine analyse -i evidence/S4_spoofed_ua/raw/eve.json -o /tmp/s4-sig-only --layers signature` | `py -3 -m engine analyse -i evidence\S4_spoofed_ua\raw\eve.json -o $env:TEMP\s4-sig-only --layers signature` |
 | Engine, behavioural layer only | `python3 -m engine analyse -i evidence/S4_spoofed_ua/raw/eve.json -o /tmp/s4-beh-only --layers behavioural` | `py -3 -m engine analyse -i evidence\S4_spoofed_ua\raw\eve.json -o $env:TEMP\s4-beh-only --layers behavioural` |
 
-Expected for the unit tests: 111 tests pass across the original 6 test modules in `tests/` (`Ran 111 tests ... OK`; about 3.5 s on the Windows host, under 1 s on the Kali VM), plus the tests in `tests/test_runner_platform.py` added by the platform-support change. The unit tests do not need Suricata, tcpdump, dumpcap or root.
+Expected for the unit tests: 125 tests pass across the 7 test modules in `tests/` (`Ran 125 tests ... OK`; about 4 s on the Windows host, under 1 s on the Kali VM). The unit tests do not need Suricata, tcpdump, dumpcap or root.
 
 Notes:
 
-- `python -m scripts.run_scenarios` deletes and recreates `evidence/<scenario>/` for each scenario it runs, and overwrites `evidence/run_results.json` with results for the scenarios run in that invocation. Run all scenarios in one invocation before evaluating.
+- `python -m scripts.run_scenarios` deletes and recreates `evidence/<scenario>/` for each scenario it runs, and merges the new results into `evidence/run_results.json` by scenario name so a subset run (`--scenarios ...`) keeps the other scenarios' entries. Run all scenarios in one invocation before evaluating.
 - S7 and S8 take about 2.5 minutes and 32 seconds respectively because of their deliberate `time.sleep` pacing.
 - `--config <cfg.json>` for `engine analyse` accepts a JSON object overriding any key in `engine.behaviour.DEFAULTS` (for example `{"window_s": 120, "scan_min_ports": 20, "host_ip_map": {"kali-lab": "127.0.0.1"}}`).
 - `scripts/make_charts.py` is the chart generator described in `evidence/charts/README.md`. It reads `evidence/evaluation.json` and the per-scenario `evidence/<scenario>/report/alerts.json` and `incidents.json`, and writes `evidence/charts/{ablation,per_scenario_detection,time_to_detect,rule_activity,score_and_severity}.png`. Run it after `engine.evaluate` so the charts reflect the current evidence. It needs numpy and matplotlib (`python -m pip install -r requirements-charts.txt` on Windows, `sudo apt-get install -y python3-numpy python3-matplotlib` on Linux).

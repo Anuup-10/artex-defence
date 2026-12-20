@@ -11,13 +11,13 @@ import time
 from pathlib import Path
 
 
-def serve(port: int, log_path: Path) -> None:
+def serve(port: int, log_path: Path, bind_host: str = "127.0.0.1") -> None:
     srv = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
     srv.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
-    srv.bind(("0.0.0.0", port))
+    srv.bind((bind_host, port))
     srv.listen(8)
     with log_path.open("a", encoding="utf-8") as fh:
-        fh.write(f"{time.time():.3f} listener started on {port}\n")
+        fh.write(f"{time.time():.3f} listener started on {bind_host}:{port}\n")
         fh.flush()
         while True:
             conn, addr = srv.accept()
@@ -38,9 +38,10 @@ def serve(port: int, log_path: Path) -> None:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--port", type=int, default=4444)
+    ap.add_argument("--host", default="127.0.0.1", help="bind address (default loopback only)")
     ap.add_argument("--log", default="c2.log")
     a = ap.parse_args()
-    serve(a.port, Path(a.log))
+    serve(a.port, Path(a.log), a.host)
 
 
 if __name__ == "__main__":

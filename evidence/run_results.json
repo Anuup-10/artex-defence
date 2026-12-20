@@ -266,7 +266,7 @@
         "C2_OUTBOUND": 1.463,
         "PERSISTENCE": 1.362,
         "SCAN_BURST": 0.286,
-        "TOOL_CHAIN": 2.065,
+        "TOOL_CHAIN": 1.262,
         "WEBSHELL_CHILD_PROCESS": 1.262,
         "WEB_SHELL_DROP": 0.0
       },

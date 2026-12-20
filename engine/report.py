@@ -9,7 +9,7 @@ from datetime import datetime, timezone
 from hashlib import sha256
 from pathlib import Path
 
-from .attck import RULE_TECHNIQUES, SEVERITY, SIGNATURE_RULES, TECHNIQUES, technique_name
+from .attck import RULE_TECHNIQUES, SEVERITY, SIGNATURE_RULES, technique_name
 from .correlate import summarise
 
 LIMITATIONS = [
@@ -52,16 +52,21 @@ def write_outputs(out_dir: str | Path, findings: list, incidents: list[dict], ev
             for row in inc["timeline"]:
                 w.writerow([inc["incident_id"], row["time"], _csv_safe(row["source"]), _csv_safe(row["kind"]), _csv_safe(row["src"]), _csv_safe(row["dst"]), _csv_safe(row["detail"])])
 
-    # iocs.csv (hashed)
+    # iocs.csv (hashed); first_seen is the earliest evidence timestamp across all incidents
     iocs: dict[tuple[str, str], dict] = {}
     for inc in incidents:
         for f in inc["findings"]:
             for ev in f["evidence"]:
+                ev_ts = ev.get("ts")
                 for typ, val in (("ip", ev.get("src_ip")), ("ip", ev.get("dest_ip")), ("domain", ev.get("host")), ("url", ev.get("url")), ("ua", ev.get("ua")), ("cmdline", ev.get("cmdline"))):
                     if val and not (typ == "ip" and val in ("", "0.0.0.0")):
                         key = (typ, str(val)[:300])
                         if key not in iocs:
-                            iocs[key] = {"type": typ, "value": str(val)[:300], "sha256": sha256(str(val).encode()).hexdigest(), "first_seen": ev.get("ts"), "incident": inc["incident_id"], "rule": f["rule"]}
+                            iocs[key] = {"type": typ, "value": str(val)[:300], "sha256": sha256(str(val).encode()).hexdigest(), "first_seen": ev_ts, "incident": inc["incident_id"], "rule": f["rule"]}
+                        elif ev_ts is not None and (iocs[key]["first_seen"] is None or ev_ts < iocs[key]["first_seen"]):
+                            iocs[key]["first_seen"] = ev_ts
+                            iocs[key]["incident"] = inc["incident_id"]
+                            iocs[key]["rule"] = f["rule"]
     with (out / "iocs.csv").open("w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh)
         w.writerow(["type", "value", "sha256", "first_seen_utc", "incident_id", "rule"])
@@ -116,7 +121,7 @@ def _render_html(findings: list, incidents: list[dict], summary: dict, meta: dic
         parts.append("</table>")
         if inc["timeline"]:
             parts.append("<details><summary>Timeline (" + str(len(inc["timeline"])) + " events)</summary><table><tr><th>Time (UTC)</th><th>Source</th><th>Kind</th><th>Src</th><th>Dst</th><th>Detail</th></tr>")
-            for row in inc["timeline"][:200]:
+            for row in inc["timeline"]:
                 parts.append(f"<tr><td>{e(row['time'])}</td><td>{e(row['source'])}</td><td>{e(row['kind'])}</td><td>{e(str(row['src']))}</td><td>{e(str(row['dst']))}</td><td>{e(str(row['detail']))}</td></tr>")
             parts.append("</table></details>")
     parts.append("<h2>Limitations</h2><ul class='lim'>")
