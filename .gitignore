@@ -1,0 +1,47 @@
+# --- Python ----------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+
+# --- Lab runtime artefacts ------------------------------------------------
+# Files created when mock_agent/lab_server.py or mock_agent/c2_listener.py
+# are run by hand outside the runner (the runner writes under evidence/<scenario>/raw/).
+mock_agent/_uploads/
+mock_agent/access.log
+mock_agent/c2.log
+
+# --- Local overrides / secrets --------------------------------------------
+*.local.json
+*.pem
+*.key
+keys/
+kali_lab
+kali_lab.pub
+known_hosts
+# Never commit the lab SSH key. It lives outside the repository (on the
+# original lab host under D:\FYP\context\artex-fyp\keys\); these patterns
+# guard against accidental copies into the checkout.
+
+# --- Editor / OS ------------------------------------------------------------
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+
+# --- Evidence ----------------------------------------------------------------
+# evidence/<scenario>/report/, ground_truth.json, the small loopback pcaps
+# (evidence/<scenario>/raw/capture.pcap), evidence/evaluation.json,
+# evidence/run_results.json and evidence/charts/*.png are intentionally
+# committed as FYP test evidence: they are small (loopback-only captures of a
+# few seconds each) and make the evaluation reproducible.
+# If a capture ever grows beyond a few MB, move it to a GitHub Release rather
+# than committing it.

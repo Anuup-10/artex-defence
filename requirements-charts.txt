@@ -1,0 +1,7 @@
+# Optional chart dependencies for scripts/make_charts.py only.
+# The detection engine, mock agent and unit tests are Python standard library only
+# and do not need these packages.
+#
+# Install with: python -m pip install -r requirements-charts.txt
+numpy>=1.24
+matplotlib>=3.7
