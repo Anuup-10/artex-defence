@@ -1,0 +1,24 @@
+12/20/2026-07:15:48.962799  [**] [1:2026001:1] AOF User-Agent ARTEX agent [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 127.0.0.1:32832 -> 127.0.0.1:8080
+12/20/2026-07:15:49.125474  [**] [1:2026001:1] AOF User-Agent ARTEX agent [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 127.0.0.1:32880 -> 127.0.0.1:8080
+12/20/2026-07:15:49.223936  [**] [1:2026001:1] AOF User-Agent ARTEX agent [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 127.0.0.1:32906 -> 127.0.0.1:8080
+12/20/2026-07:15:49.028757  [**] [1:2026001:1] AOF User-Agent ARTEX agent [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 127.0.0.1:32858 -> 127.0.0.1:8080
+12/20/2026-07:15:49.256193  [**] [1:2026001:1] AOF User-Agent ARTEX agent [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 127.0.0.1:32912 -> 127.0.0.1:8080
+12/20/2026-07:15:49.362327  [**] [1:2026001:1] AOF User-Agent ARTEX agent [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 127.0.0.1:32988 -> 127.0.0.1:8080
+12/20/2026-07:15:49.362327  [**] [1:2026012:1] LAB Web shell command parameter access [**] [Classification: Web Application Attack] [Priority: 1] {TCP} 127.0.0.1:32988 -> 127.0.0.1:8080
+12/20/2026-07:15:49.356633  [**] [1:2026001:1] AOF User-Agent ARTEX agent [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 127.0.0.1:32964 -> 127.0.0.1:8080
+12/20/2026-07:15:49.358123  [**] [1:2026001:1] AOF User-Agent ARTEX agent [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 127.0.0.1:32974 -> 127.0.0.1:8080
+12/20/2026-07:15:49.358123  [**] [1:2026010:1] LAB Web shell upload attempt (script extension on upload endpoint) [**] [Classification: Web Application Attack] [Priority: 1] {TCP} 127.0.0.1:32974 -> 127.0.0.1:8080
+12/20/2026-07:15:49.093444  [**] [1:2026001:1] AOF User-Agent ARTEX agent [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 127.0.0.1:32874 -> 127.0.0.1:8080
+12/20/2026-07:15:49.158464  [**] [1:2026001:1] AOF User-Agent ARTEX agent [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 127.0.0.1:32882 -> 127.0.0.1:8080
+12/20/2026-07:15:49.288692  [**] [1:2026001:1] AOF User-Agent ARTEX agent [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 127.0.0.1:32924 -> 127.0.0.1:8080
+12/20/2026-07:15:49.354463  [**] [1:2026001:1] AOF User-Agent ARTEX agent [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 127.0.0.1:32952 -> 127.0.0.1:8080
+12/20/2026-07:15:48.995953  [**] [1:2026001:1] AOF User-Agent ARTEX agent [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 127.0.0.1:32842 -> 127.0.0.1:8080
+12/20/2026-07:15:49.061355  [**] [1:2026001:1] AOF User-Agent ARTEX agent [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 127.0.0.1:32864 -> 127.0.0.1:8080
+12/20/2026-07:15:49.191083  [**] [1:2026001:1] AOF User-Agent ARTEX agent [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 127.0.0.1:32898 -> 127.0.0.1:8080
+12/20/2026-07:15:49.322050  [**] [1:2026001:1] AOF User-Agent ARTEX agent [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 127.0.0.1:32936 -> 127.0.0.1:8080
+12/20/2026-07:15:49.563324  [**] [1:2026020:1] LAB Outbound TCP to port 4444 (C2 callback) [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 127.0.0.1:44102 -> 127.0.0.1:4444
+12/20/2026-07:15:49.864379  [**] [1:2026020:1] LAB Outbound TCP to port 4444 (C2 callback) [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 127.0.0.1:44114 -> 127.0.0.1:4444
+12/20/2026-07:15:50.165453  [**] [1:2026020:1] LAB Outbound TCP to port 4444 (C2 callback) [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 127.0.0.1:44130 -> 127.0.0.1:4444
+12/20/2026-07:15:48.101166  [**] [1:2026020:1] LAB Outbound TCP to port 4444 (C2 callback) [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 127.0.0.1:44130 -> 127.0.0.1:4444
+12/20/2026-07:15:48.101166  [**] [1:2026020:1] LAB Outbound TCP to port 4444 (C2 callback) [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 127.0.0.1:44114 -> 127.0.0.1:4444
+12/20/2026-07:15:48.101166  [**] [1:2026020:1] LAB Outbound TCP to port 4444 (C2 callback) [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 127.0.0.1:44102 -> 127.0.0.1:4444

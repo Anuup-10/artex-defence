@@ -1,0 +1,15 @@
+{
+  "scenario": "S2_plain_scan",
+  "target": "127.0.0.1",
+  "port": 8080,
+  "start_ts": 1797768934.5511806,
+  "first_malicious_ts": 1797768934.5511987,
+  "expected_rules": [
+    "SCAN_BURST"
+  ],
+  "forbidden_rules": [],
+  "notes": "Plain TCP connect scan of 60 ports; no AOF User-Agent.",
+  "endpoint_telemetry": "emulated",
+  "end_ts": 1797768935.7903705,
+  "events": 60
+}

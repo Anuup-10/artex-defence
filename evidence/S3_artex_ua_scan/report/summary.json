@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "events": 110,
+    "scenario": "S3_artex_ua_scan"
+  },
+  "summary": {
+    "findings": 2,
+    "incidents": 1,
+    "by_rule": {
+      "AOF_USER_AGENT": 1,
+      "SCAN_BURST": 1
+    },
+    "by_layer": {
+      "behavioural": 1,
+      "signature": 1
+    },
+    "by_technique": {
+      "T1046": {
+        "count": 1,
+        "name": "Network Service Discovery"
+      },
+      "T1595.002": {
+        "count": 2,
+        "name": "Active Scanning: Vulnerability Scanning"
+      }
+    }
+  },
+  "limitations": [
+    "Results come from a controlled virtual lab with scripted scenarios and a small synthetic corpus, not from a production network or a commercial EDR benchmark.",
+    "Detection latency reported here is lab time-to-detect (first malicious event to alert) and must not be presented as live endpoint latency.",
+    "Encrypted HTTPS payloads are not inspected; only flow metadata (volumes, ports, timing) is available for TLS traffic.",
+    "Low-and-slow or rate-limited agents may fall below velocity thresholds; this is an acknowledged boundary of the behavioural layer.",
+    "Benign scanners, backups and administrative automation can resemble agentic behaviour and require allowlisting/tuning."
+  ]
+}

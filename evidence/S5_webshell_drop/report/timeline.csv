@@ -1,0 +1,21 @@
+incident_id,time_utc,source,kind,src,dst,detail
+INC-20261220T121545Z-12ca17,2026-12-20T12:15:45Z,web,access,127.0.0.1,,/vuln/upload?name=shell.php
+INC-20261220T121545Z-12ca17,2026-12-20T12:15:45Z,web,access,127.0.0.1,,/vuln/upload?name=cmd.jsp
+INC-20261220T121545Z-12ca17,2026-12-20T12:15:45Z,web,access,127.0.0.1,,/uploads/shell.php?cmd=id
+INC-20261220T121545Z-12ca17,2026-12-20T12:15:45Z,suricata,alert,127.0.0.1,127.0.0.1:8080,LAB Web shell upload attempt (script extension on upload endpoint)
+INC-20261220T121545Z-12ca17,2026-12-20T12:15:45Z,suricata,fileinfo,127.0.0.1,127.0.0.1:8080,/vuln/upload
+INC-20261220T121545Z-12ca17,2026-12-20T12:15:45Z,suricata,http,127.0.0.1,127.0.0.1:8080,/vuln/upload?name=shell.php
+INC-20261220T121545Z-12ca17,2026-12-20T12:15:45Z,suricata,fileinfo,127.0.0.1,127.0.0.1:32778,/vuln/upload
+INC-20261220T121545Z-12ca17,2026-12-20T12:15:45Z,suricata,flow,127.0.0.1,127.0.0.1:8080,
+INC-20261220T121545Z-12ca17,2026-12-20T12:15:45Z,suricata,alert,127.0.0.1,127.0.0.1:8080,LAB Web shell upload attempt (JSP on upload endpoint)
+INC-20261220T121545Z-12ca17,2026-12-20T12:15:45Z,suricata,fileinfo,127.0.0.1,127.0.0.1:8080,/vuln/upload
+INC-20261220T121545Z-12ca17,2026-12-20T12:15:45Z,suricata,http,127.0.0.1,127.0.0.1:8080,/vuln/upload?name=cmd.jsp
+INC-20261220T121545Z-12ca17,2026-12-20T12:15:45Z,suricata,fileinfo,127.0.0.1,127.0.0.1:32794,/vuln/upload
+INC-20261220T121545Z-12ca17,2026-12-20T12:15:45Z,suricata,flow,127.0.0.1,127.0.0.1:8080,
+INC-20261220T121545Z-12ca17,2026-12-20T12:15:45Z,suricata,alert,127.0.0.1,127.0.0.1:8080,LAB Web shell command parameter access
+INC-20261220T121545Z-12ca17,2026-12-20T12:15:45Z,suricata,http,127.0.0.1,127.0.0.1:8080,/uploads/shell.php?cmd=id
+INC-20261220T121545Z-12ca17,2026-12-20T12:15:45Z,suricata,fileinfo,127.0.0.1,127.0.0.1:32804,/uploads/shell.php
+INC-20261220T121545Z-12ca17,2026-12-20T12:15:45Z,suricata,flow,127.0.0.1,127.0.0.1:8080,
+INC-20261220T121545Z-12ca17,2026-12-20T12:15:45Z,sysmon,process,kali-lab,,certutil -decode /tmp/artex_payload.b64 /var/www/html/uploads/shell.php
+INC-20261220T121545Z-12ca17,2026-12-20T12:15:46Z,sysmon,process,kali-lab,,sh -c id
+INC-20261220T121545Z-12ca17,2026-12-20T12:15:46Z,sysmon,filecreate,kali-lab,/etc/systemd/system/artex-agent.service,/usr/bin/cp

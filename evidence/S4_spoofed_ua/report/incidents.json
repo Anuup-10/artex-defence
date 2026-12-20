@@ -1,0 +1,1320 @@
+[
+  {
+    "incident_id": "INC-20261220T121541Z-12ca17",
+    "start": 1797768941.784318,
+    "end": 1797768941.784318,
+    "start_iso": "2026-12-20T12:15:41Z",
+    "end_iso": "2026-12-20T12:15:41Z",
+    "duration_s": 0.0,
+    "score": 30,
+    "severity": "LOW",
+    "actors": [
+      "127.0.0.1"
+    ],
+    "related": [
+      "127.0.0.1"
+    ],
+    "rules": [
+      "SCAN_BURST"
+    ],
+    "techniques": [
+      "T1046",
+      "T1595.002"
+    ],
+    "findings": [
+      {
+        "rule": "SCAN_BURST",
+        "ts": 1797768941.784318,
+        "severity": 30,
+        "actor": "127.0.0.1",
+        "summary": "High-velocity scan from 127.0.0.1: 15 unique ports",
+        "techniques": [
+          "T1046",
+          "T1595.002"
+        ],
+        "evidence": [
+          {
+            "ts": 1797768941.495243,
+            "source": "suricata",
+            "kind": "flow",
+            "src_ip": "127.0.0.1",
+            "dest_ip": "127.0.0.1",
+            "src_port": 37776,
+            "dest_port": 1,
+            "host": "",
+            "url": "",
+            "method": "",
+            "status": 0,
+            "ua": "",
+            "bytes_tx": 74,
+            "bytes_rx": 54,
+            "hostname": "",
+            "image": "",
+            "user": "",
+            "cmdline": ""
+          },
+          {
+            "ts": 1797768941.515712,
+            "source": "suricata",
+            "kind": "flow",
+            "src_ip": "127.0.0.1",
+            "dest_ip": "127.0.0.1",
+            "src_port": 49320,
+            "dest_port": 2,
+            "host": "",
+            "url": "",
+            "method": "",
+            "status": 0,
+            "ua": "",
+            "bytes_tx": 74,
+            "bytes_rx": 54,
+            "hostname": "",
+            "image": "",
+            "user": "",
+            "cmdline": ""
+          },
+          {
+            "ts": 1797768941.53623,
+            "source": "suricata",
+            "kind": "flow",
+            "src_ip": "127.0.0.1",
+            "dest_ip": "127.0.0.1",
+            "src_port": 51466,
+            "dest_port": 3,
+            "host": "",
+            "url": "",
+            "method": "",
+            "status": 0,
+            "ua": "",
+            "bytes_tx": 74,
+            "bytes_rx": 54,
+            "hostname": "",
+            "image": "",
+            "user": "",
+            "cmdline": ""
+          },
+          {
+            "ts": 1797768941.556776,
+            "source": "suricata",
+            "kind": "flow",
+            "src_ip": "127.0.0.1",
+            "dest_ip": "127.0.0.1",
+            "src_port": 48078,
+            "dest_port": 4,
+            "host": "",
+            "url": "",
+            "method": "",
+            "status": 0,
+            "ua": "",
+            "bytes_tx": 74,
+            "bytes_rx": 54,
+            "hostname": "",
+            "image": "",
+            "user": "",
+            "cmdline": ""
+          },
+          {
+            "ts": 1797768941.577254,
+            "source": "suricata",
+            "kind": "flow",
+            "src_ip": "127.0.0.1",
+            "dest_ip": "127.0.0.1",
+            "src_port": 37270,
+            "dest_port": 5,
+            "host": "",
+            "url": "",
+            "method": "",
+            "status": 0,
+            "ua": "",
+            "bytes_tx": 74,
+            "bytes_rx": 54,
+            "hostname": "",
+            "image": "",
+            "user": "",
+            "cmdline": ""
+          },
+          {
+            "ts": 1797768941.597918,
+            "source": "suricata",
+            "kind": "flow",
+            "src_ip": "127.0.0.1",
+            "dest_ip": "127.0.0.1",
+            "src_port": 45334,
+            "dest_port": 6,
+            "host": "",
+            "url": "",
+            "method": "",
+            "status": 0,
+            "ua": "",
+            "bytes_tx": 74,
+            "bytes_rx": 54,
+            "hostname": "",
+            "image": "",
+            "user": "",
+            "cmdline": ""
+          },
+          {
+            "ts": 1797768941.618704,
+            "source": "suricata",
+            "kind": "flow",
+            "src_ip": "127.0.0.1",
+            "dest_ip": "127.0.0.1",
+            "src_port": 57768,
+            "dest_port": 7,
+            "host": "",
+            "url": "",
+            "method": "",
+            "status": 0,
+            "ua": "",
+            "bytes_tx": 74,
+            "bytes_rx": 54,
+            "hostname": "",
+            "image": "",
+            "user": "",
+            "cmdline": ""
+          },
+          {
+            "ts": 1797768941.639432,
+            "source": "suricata",
+            "kind": "flow",
+            "src_ip": "127.0.0.1",
+            "dest_ip": "127.0.0.1",
+            "src_port": 58308,
+            "dest_port": 8,
+            "host": "",
+            "url": "",
+            "method": "",
+            "status": 0,
+            "ua": "",
+            "bytes_tx": 74,
+            "bytes_rx": 54,
+            "hostname": "",
+            "image": "",
+            "user": "",
+            "cmdline": ""
+          },
+          {
+            "ts": 1797768941.660062,
+            "source": "suricata",
+            "kind": "flow",
+            "src_ip": "127.0.0.1",
+            "dest_ip": "127.0.0.1",
+            "src_port": 33202,
+            "dest_port": 9,
+            "host": "",
+            "url": "",
+            "method": "",
+            "status": 0,
+            "ua": "",
+            "bytes_tx": 74,
+            "bytes_rx": 54,
+            "hostname": "",
+            "image": "",
+            "user": "",
+            "cmdline": ""
+          },
+          {
+            "ts": 1797768941.680627,
+            "source": "suricata",
+            "kind": "flow",
+            "src_ip": "127.0.0.1",
+            "dest_ip": "127.0.0.1",
+            "src_port": 37402,
+            "dest_port": 10,
+            "host": "",
+            "url": "",
+            "method": "",
+            "status": 0,
+            "ua": "",
+            "bytes_tx": 74,
+            "bytes_rx": 54,
+            "hostname": "",
+            "image": "",
+            "user": "",
+            "cmdline": ""
+          },
+          {
+            "ts": 1797768941.701391,
+            "source": "suricata",
+            "kind": "flow",
+            "src_ip": "127.0.0.1",
+            "dest_ip": "127.0.0.1",
+            "src_port": 39456,
+            "dest_port": 11,
+            "host": "",
+            "url": "",
+            "method": "",
+            "status": 0,
+            "ua": "",
+            "bytes_tx": 74,
+            "bytes_rx": 54,
+            "hostname": "",
+            "image": "",
+            "user": "",
+            "cmdline": ""
+          },
+          {
+            "ts": 1797768941.721951,
+            "source": "suricata",
+            "kind": "flow",
+            "src_ip": "127.0.0.1",
+            "dest_ip": "127.0.0.1",
+            "src_port": 43012,
+            "dest_port": 12,
+            "host": "",
+            "url": "",
+            "method": "",
+            "status": 0,
+            "ua": "",
+            "bytes_tx": 74,
+            "bytes_rx": 54,
+            "hostname": "",
+            "image": "",
+            "user": "",
+            "cmdline": ""
+          },
+          {
+            "ts": 1797768941.742876,
+            "source": "suricata",
+            "kind": "flow",
+            "src_ip": "127.0.0.1",
+            "dest_ip": "127.0.0.1",
+            "src_port": 56412,
+            "dest_port": 13,
+            "host": "",
+            "url": "",
+            "method": "",
+            "status": 0,
+            "ua": "",
+            "bytes_tx": 74,
+            "bytes_rx": 54,
+            "hostname": "",
+            "image": "",
+            "user": "",
+            "cmdline": ""
+          },
+          {
+            "ts": 1797768941.763543,
+            "source": "suricata",
+            "kind": "flow",
+            "src_ip": "127.0.0.1",
+            "dest_ip": "127.0.0.1",
+            "src_port": 49750,
+            "dest_port": 14,
+            "host": "",
+            "url": "",
+            "method": "",
+            "status": 0,
+            "ua": "",
+            "bytes_tx": 74,
+            "bytes_rx": 54,
+            "hostname": "",
+            "image": "",
+            "user": "",
+            "cmdline": ""
+          },
+          {
+            "ts": 1797768941.784318,
+            "source": "suricata",
+            "kind": "flow",
+            "src_ip": "127.0.0.1",
+            "dest_ip": "127.0.0.1",
+            "src_port": 59968,
+            "dest_port": 15,
+            "host": "",
+            "url": "",
+            "method": "",
+            "status": 0,
+            "ua": "",
+            "bytes_tx": 74,
+            "bytes_rx": 54,
+            "hostname": "",
+            "image": "",
+            "user": "",
+            "cmdline": ""
+          }
+        ],
+        "layer": "behavioural",
+        "key": "scan|127.0.0.1",
+        "related": [
+          "127.0.0.1"
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "ts": 1797768941.495243,
+        "time": "2026-12-20T12:15:41Z",
+        "source": "suricata",
+        "kind": "flow",
+        "src": "127.0.0.1",
+        "dst": "127.0.0.1:1",
+        "detail": ""
+      },
+      {
+        "ts": 1797768941.515712,
+        "time": "2026-12-20T12:15:41Z",
+        "source": "suricata",
+        "kind": "flow",
+        "src": "127.0.0.1",
+        "dst": "127.0.0.1:2",
+        "detail": ""
+      },
+      {
+        "ts": 1797768941.53623,
+        "time": "2026-12-20T12:15:41Z",
+        "source": "suricata",
+        "kind": "flow",
+        "src": "127.0.0.1",
+        "dst": "127.0.0.1:3",
+        "detail": ""
+      },
+      {
+        "ts": 1797768941.556776,
+        "time": "2026-12-20T12:15:41Z",
+        "source": "suricata",
+        "kind": "flow",
+        "src": "127.0.0.1",
+        "dst": "127.0.0.1:4",
+        "detail": ""
+      },
+      {
+        "ts": 1797768941.577254,
+        "time": "2026-12-20T12:15:41Z",
+        "source": "suricata",
+        "kind": "flow",
+        "src": "127.0.0.1",
+        "dst": "127.0.0.1:5",
+        "detail": ""
+      },
+      {
+        "ts": 1797768941.597918,
+        "time": "2026-12-20T12:15:41Z",
+        "source": "suricata",
+        "kind": "flow",
+        "src": "127.0.0.1",
+        "dst": "127.0.0.1:6",
+        "detail": ""
+      },
+      {
+        "ts": 1797768941.618704,
+        "time": "2026-12-20T12:15:41Z",
+        "source": "suricata",
+        "kind": "flow",
+        "src": "127.0.0.1",
+        "dst": "127.0.0.1:7",
+        "detail": ""
+      },
+      {
+        "ts": 1797768941.639432,
+        "time": "2026-12-20T12:15:41Z",
+        "source": "suricata",
+        "kind": "flow",
+        "src": "127.0.0.1",
+        "dst": "127.0.0.1:8",
+        "detail": ""
+      },
+      {
+        "ts": 1797768941.660062,
+        "time": "2026-12-20T12:15:41Z",
+        "source": "suricata",
+        "kind": "flow",
+        "src": "127.0.0.1",
+        "dst": "127.0.0.1:9",
+        "detail": ""
+      },
+      {
+        "ts": 1797768941.680627,
+        "time": "2026-12-20T12:15:41Z",
+        "source": "suricata",
+        "kind": "flow",
+        "src": "127.0.0.1",
+        "dst": "127.0.0.1:10",
+        "detail": ""
+      },
+      {
+        "ts": 1797768941.701391,
+        "time": "2026-12-20T12:15:41Z",
+        "source": "suricata",
+        "kind": "flow",
+        "src": "127.0.0.1",
+        "dst": "127.0.0.1:11",
+        "detail": ""
+      },
+      {
+        "ts": 1797768941.721951,
+        "time": "2026-12-20T12:15:41Z",
+        "source": "suricata",
+        "kind": "flow",
+        "src": "127.0.0.1",
+        "dst": "127.0.0.1:12",
+        "detail": ""
+      },
+      {
+        "ts": 1797768941.742876,
+        "time": "2026-12-20T12:15:41Z",
+        "source": "suricata",
+        "kind": "flow",
+        "src": "127.0.0.1",
+        "dst": "127.0.0.1:13",
+        "detail": ""
+      },
+      {
+        "ts": 1797768941.763543,
+        "time": "2026-12-20T12:15:41Z",
+        "source": "suricata",
+        "kind": "flow",
+        "src": "127.0.0.1",
+        "dst": "127.0.0.1:14",
+        "detail": ""
+      },
+      {
+        "ts": 1797768941.784318,
+        "time": "2026-12-20T12:15:41Z",
+        "source": "suricata",
+        "kind": "flow",
+        "src": "127.0.0.1",
+        "dst": "127.0.0.1:15",
+        "detail": ""
+      },
+      {
+        "ts": 1797768941.805102,
+        "time": "2026-12-20T12:15:41Z",
+        "source": "suricata",
+        "kind": "flow",
+        "src": "127.0.0.1",
+        "dst": "127.0.0.1:16",
+        "detail": ""
+      },
+      {
+        "ts": 1797768941.825729,
+        "time": "2026-12-20T12:15:41Z",
+        "source": "suricata",
+        "kind": "flow",
+        "src": "127.0.0.1",
+        "dst": "127.0.0.1:17",
+        "detail": ""
+      },
+      {
+        "ts": 1797768941.846711,
+        "time": "2026-12-20T12:15:41Z",
+        "source": "suricata",
+        "kind": "flow",
+        "src": "127.0.0.1",
+        "dst": "127.0.0.1:18",
+        "detail": ""
+      },
+      {
+        "ts": 1797768941.867271,
+        "time": "2026-12-20T12:15:41Z",
+        "source": "suricata",
+        "kind": "flow",
+        "src": "127.0.0.1",
+        "dst": "127.0.0.1:19",
+        "detail": ""
+      },
+      {
+        "ts": 1797768941.88832,
+        "time": "2026-12-20T12:15:41Z",
+        "source": "suricata",
+        "kind": "flow",
+        "src": "127.0.0.1",
+        "dst": "127.0.0.1:20",
+        "detail": ""
+      },
+      {
+        "ts": 1797768941.9088,
+        "time": "2026-12-20T12:15:41Z",
+        "source": "suricata",
+        "kind": "flow",
+        "src": "127.0.0.1",
+        "dst": "127.0.0.1:21",
+        "detail": ""
+      },
+      {
+        "ts": 1797768941.950206,
+        "time": "2026-12-20T12:15:41Z",
+        "source": "suricata",
+        "kind": "flow",
+        "src": "127.0.0.1",
+        "dst": "127.0.0.1:23",
+        "detail": ""
+      },
+      {
+        "ts": 1797768941.967951,
+        "time": "2026-12-20T12:15:41Z",
+        "source": "suricata",
+        "kind": "flow",
+        "src": "127.0.0.1",
+        "dst": "127.0.0.1:22",
+        "detail": ""
+      },
+      {
+        "ts": 1797768941.970999,
+        "time": "2026-12-20T12:15:41Z",
+        "source": "suricata",
+        "kind": "flow",
+        "src": "127.0.0.1",
+        "dst": "127.0.0.1:24",
+        "detail": ""
+      },
+      {
+        "ts": 1797768941.991521,
+        "time": "2026-12-20T12:15:41Z",
+        "source": "suricata",
+        "kind": "flow",
+        "src": "127.0.0.1",
+        "dst": "127.0.0.1:25",
+        "detail": ""
+      },
+      {
+        "ts": 1797768942.0,
+        "time": "2026-12-20T12:15:42Z",
+        "source": "web",
+        "kind": "access",
+        "src": "127.0.0.1",
+        "dst": "",
+        "detail": "/search?q=probe0"
+      },
+      {
+        "ts": 1797768942.0,
+        "time": "2026-12-20T12:15:42Z",
+        "source": "web",
+        "kind": "access",
+        "src": "127.0.0.1",
+        "dst": "",
+        "detail": "/search?q=probe1"
+      },
+      {
+        "ts": 1797768942.0,
+        "time": "2026-12-20T12:15:42Z",
+        "source": "web",
+        "kind": "access",
+        "src": "127.0.0.1",
+        "dst": "",
+        "detail": "/search?q=probe2"
+      },
+      {
+        "ts": 1797768942.0,
+        "time": "2026-12-20T12:15:42Z",
+        "source": "web",
+        "kind": "access",
+        "src": "127.0.0.1",
+        "dst": "",
+        "detail": "/search?q=probe3"
+      },
+      {
+        "ts": 1797768942.0,
+        "time": "2026-12-20T12:15:42Z",
+        "source": "web",
+        "kind": "access",
+        "src": "127.0.0.1",
+        "dst": "",
+        "detail": "/search?q=probe4"
+      },
+      {
+        "ts": 1797768942.0,
+        "time": "2026-12-20T12:15:42Z",
+        "source": "web",
+        "kind": "access",
+        "src": "127.0.0.1",
+        "dst": "",
+        "detail": "/search?q=probe5"
+      },
+      {
+        "ts": 1797768942.012061,
+        "time": "2026-12-20T12:15:42Z",
+        "source": "suricata",
+        "kind": "flow",
+        "src": "127.0.0.1",
+        "dst": "127.0.0.1:26",
+        "detail": ""
+      },
+      {
+        "ts": 1797768942.032608,
+        "time": "2026-12-20T12:15:42Z",
+        "source": "suricata",
+        "kind": "flow",
+        "src": "127.0.0.1",
+        "dst": "127.0.0.1:27",
+        "detail": ""
+      },
+      {
+        "ts": 1797768942.05329,
+        "time": "2026-12-20T12:15:42Z",
+        "source": "suricata",
+        "kind": "flow",
+        "src": "127.0.0.1",
+        "dst": "127.0.0.1:28",
+        "detail": ""
+      },
+      {
+        "ts": 1797768942.07391,
+        "time": "2026-12-20T12:15:42Z",
+        "source": "suricata",
+        "kind": "flow",
+        "src": "127.0.0.1",
+        "dst": "127.0.0.1:29",
+        "detail": ""
+      },
+      {
+        "ts": 1797768942.094424,
+        "time": "2026-12-20T12:15:42Z",
+        "source": "suricata",
+        "kind": "flow",
+        "src": "127.0.0.1",
+        "dst": "127.0.0.1:30",
+        "detail": ""
+      },
+      {
+        "ts": 1797768942.114887,
+        "time": "2026-12-20T12:15:42Z",
+        "source": "suricata",
+        "kind": "flow",
+        "src": "127.0.0.1",
+        "dst": "127.0.0.1:31",
+        "detail": ""
+      },
+      {
+        "ts": 1797768942.135281,
+        "time": "2026-12-20T12:15:42Z",
+        "source": "suricata",
+        "kind": "flow",
+        "src": "127.0.0.1",
+        "dst": "127.0.0.1:32",
+        "detail": ""
+      },
+      {
+        "ts": 1797768942.155651,
+        "time": "2026-12-20T12:15:42Z",
+        "source": "suricata",
+        "kind": "flow",
+        "src": "127.0.0.1",
+        "dst": "127.0.0.1:33",
+        "detail": ""
+      },
+      {
+        "ts": 1797768942.176399,
+        "time": "2026-12-20T12:15:42Z",
+        "source": "suricata",
+        "kind": "flow",
+        "src": "127.0.0.1",
+        "dst": "127.0.0.1:34",
+        "detail": ""
+      },
+      {
+        "ts": 1797768942.197236,
+        "time": "2026-12-20T12:15:42Z",
+        "source": "suricata",
+        "kind": "flow",
+        "src": "127.0.0.1",
+        "dst": "127.0.0.1:35",
+        "detail": ""
+      },
+      {
+        "ts": 1797768942.21786,
+        "time": "2026-12-20T12:15:42Z",
+        "source": "suricata",
+        "kind": "flow",
+        "src": "127.0.0.1",
+        "dst": "127.0.0.1:36",
+        "detail": ""
+      },
+      {
+        "ts": 1797768942.238316,
+        "time": "2026-12-20T12:15:42Z",
+        "source": "suricata",
+        "kind": "flow",
+        "src": "127.0.0.1",
+        "dst": "127.0.0.1:37",
+        "detail": ""
+      },
+      {
+        "ts": 1797768942.258718,
+        "time": "2026-12-20T12:15:42Z",
+        "source": "suricata",
+        "kind": "flow",
+        "src": "127.0.0.1",
+        "dst": "127.0.0.1:38",
+        "detail": ""
+      },
+      {
+        "ts": 1797768942.279141,
+        "time": "2026-12-20T12:15:42Z",
+        "source": "suricata",
+        "kind": "flow",
+        "src": "127.0.0.1",
+        "dst": "127.0.0.1:39",
+        "detail": ""
+      },
+      {
+        "ts": 1797768942.299654,
+        "time": "2026-12-20T12:15:42Z",
+        "source": "suricata",
+        "kind": "flow",
+        "src": "127.0.0.1",
+        "dst": "127.0.0.1:40",
+        "detail": ""
+      },
+      {
+        "ts": 1797768942.320067,
+        "time": "2026-12-20T12:15:42Z",
+        "source": "suricata",
+        "kind": "flow",
+        "src": "127.0.0.1",
+        "dst": "127.0.0.1:41",
+        "detail": ""
+      },
+      {
+        "ts": 1797768942.340472,
+        "time": "2026-12-20T12:15:42Z",
+        "source": "suricata",
+        "kind": "flow",
+        "src": "127.0.0.1",
+        "dst": "127.0.0.1:42",
+        "detail": ""
+      },
+      {
+        "ts": 1797768942.361026,
+        "time": "2026-12-20T12:15:42Z",
+        "source": "suricata",
+        "kind": "flow",
+        "src": "127.0.0.1",
+        "dst": "127.0.0.1:43",
+        "detail": ""
+      },
+      {
+        "ts": 1797768942.381382,
+        "time": "2026-12-20T12:15:42Z",
+        "source": "suricata",
+        "kind": "flow",
+        "src": "127.0.0.1",
+        "dst": "127.0.0.1:44",
+        "detail": ""
+      },
+      {
+        "ts": 1797768942.401749,
+        "time": "2026-12-20T12:15:42Z",
+        "source": "suricata",
+        "kind": "flow",
+        "src": "127.0.0.1",
+        "dst": "127.0.0.1:45",
+        "detail": ""
+      },
+      {
+        "ts": 1797768942.422175,
+        "time": "2026-12-20T12:15:42Z",
+        "source": "suricata",
+        "kind": "flow",
+        "src": "127.0.0.1",
+        "dst": "127.0.0.1:46",
+        "detail": ""
+      },
+      {
+        "ts": 1797768942.44257,
+        "time": "2026-12-20T12:15:42Z",
+        "source": "suricata",
+        "kind": "flow",
+        "src": "127.0.0.1",
+        "dst": "127.0.0.1:47",
+        "detail": ""
+      },
+      {
+        "ts": 1797768942.462946,
+        "time": "2026-12-20T12:15:42Z",
+        "source": "suricata",
+        "kind": "flow",
+        "src": "127.0.0.1",
+        "dst": "127.0.0.1:48",
+        "detail": ""
+      },
+      {
+        "ts": 1797768942.483302,
+        "time": "2026-12-20T12:15:42Z",
+        "source": "suricata",
+        "kind": "flow",
+        "src": "127.0.0.1",
+        "dst": "127.0.0.1:49",
+        "detail": ""
+      },
+      {
+        "ts": 1797768942.503603,
+        "time": "2026-12-20T12:15:42Z",
+        "source": "suricata",
+        "kind": "flow",
+        "src": "127.0.0.1",
+        "dst": "127.0.0.1:50",
+        "detail": ""
+      },
+      {
+        "ts": 1797768942.524236,
+        "time": "2026-12-20T12:15:42Z",
+        "source": "suricata",
+        "kind": "flow",
+        "src": "127.0.0.1",
+        "dst": "127.0.0.1:51",
+        "detail": ""
+      },
+      {
+        "ts": 1797768942.544842,
+        "time": "2026-12-20T12:15:42Z",
+        "source": "suricata",
+        "kind": "flow",
+        "src": "127.0.0.1",
+        "dst": "127.0.0.1:52",
+        "detail": ""
+      },
+      {
+        "ts": 1797768942.56554,
+        "time": "2026-12-20T12:15:42Z",
+        "source": "suricata",
+        "kind": "flow",
+        "src": "127.0.0.1",
+        "dst": "127.0.0.1:53",
+        "detail": ""
+      },
+      {
+        "ts": 1797768942.586023,
+        "time": "2026-12-20T12:15:42Z",
+        "source": "suricata",
+        "kind": "flow",
+        "src": "127.0.0.1",
+        "dst": "127.0.0.1:54",
+        "detail": ""
+      },
+      {
+        "ts": 1797768942.606366,
+        "time": "2026-12-20T12:15:42Z",
+        "source": "suricata",
+        "kind": "flow",
+        "src": "127.0.0.1",
+        "dst": "127.0.0.1:55",
+        "detail": ""
+      },
+      {
+        "ts": 1797768942.626756,
+        "time": "2026-12-20T12:15:42Z",
+        "source": "suricata",
+        "kind": "flow",
+        "src": "127.0.0.1",
+        "dst": "127.0.0.1:56",
+        "detail": ""
+      },
+      {
+        "ts": 1797768942.647131,
+        "time": "2026-12-20T12:15:42Z",
+        "source": "suricata",
+        "kind": "flow",
+        "src": "127.0.0.1",
+        "dst": "127.0.0.1:57",
+        "detail": ""
+      },
+      {
+        "ts": 1797768942.667532,
+        "time": "2026-12-20T12:15:42Z",
+        "source": "suricata",
+        "kind": "flow",
+        "src": "127.0.0.1",
+        "dst": "127.0.0.1:58",
+        "detail": ""
+      },
+      {
+        "ts": 1797768942.687903,
+        "time": "2026-12-20T12:15:42Z",
+        "source": "suricata",
+        "kind": "flow",
+        "src": "127.0.0.1",
+        "dst": "127.0.0.1:59",
+        "detail": ""
+      },
+      {
+        "ts": 1797768942.708391,
+        "time": "2026-12-20T12:15:42Z",
+        "source": "suricata",
+        "kind": "flow",
+        "src": "127.0.0.1",
+        "dst": "127.0.0.1:60",
+        "detail": ""
+      },
+      {
+        "ts": 1797768942.73077,
+        "time": "2026-12-20T12:15:42Z",
+        "source": "suricata",
+        "kind": "http",
+        "src": "127.0.0.1",
+        "dst": "127.0.0.1:8080",
+        "detail": "/search?q=probe0"
+      },
+      {
+        "ts": 1797768942.731965,
+        "time": "2026-12-20T12:15:42Z",
+        "source": "suricata",
+        "kind": "fileinfo",
+        "src": "127.0.0.1",
+        "dst": "127.0.0.1:51560",
+        "detail": "/search"
+      },
+      {
+        "ts": 1797768942.731993,
+        "time": "2026-12-20T12:15:42Z",
+        "source": "suricata",
+        "kind": "flow",
+        "src": "127.0.0.1",
+        "dst": "127.0.0.1:8080",
+        "detail": ""
+      },
+      {
+        "ts": 1797768942.784346,
+        "time": "2026-12-20T12:15:42Z",
+        "source": "suricata",
+        "kind": "http",
+        "src": "127.0.0.1",
+        "dst": "127.0.0.1:8080",
+        "detail": "/search?q=probe1"
+      },
+      {
+        "ts": 1797768942.784772,
+        "time": "2026-12-20T12:15:42Z",
+        "source": "suricata",
+        "kind": "fileinfo",
+        "src": "127.0.0.1",
+        "dst": "127.0.0.1:51562",
+        "detail": "/search"
+      },
+      {
+        "ts": 1797768942.784791,
+        "time": "2026-12-20T12:15:42Z",
+        "source": "suricata",
+        "kind": "flow",
+        "src": "127.0.0.1",
+        "dst": "127.0.0.1:8080",
+        "detail": ""
+      },
+      {
+        "ts": 1797768942.836829,
+        "time": "2026-12-20T12:15:42Z",
+        "source": "suricata",
+        "kind": "http",
+        "src": "127.0.0.1",
+        "dst": "127.0.0.1:8080",
+        "detail": "/search?q=probe2"
+      },
+      {
+        "ts": 1797768942.837084,
+        "time": "2026-12-20T12:15:42Z",
+        "source": "suricata",
+        "kind": "fileinfo",
+        "src": "127.0.0.1",
+        "dst": "127.0.0.1:51566",
+        "detail": "/search"
+      },
+      {
+        "ts": 1797768942.837378,
+        "time": "2026-12-20T12:15:42Z",
+        "source": "suricata",
+        "kind": "flow",
+        "src": "127.0.0.1",
+        "dst": "127.0.0.1:8080",
+        "detail": ""
+      },
+      {
+        "ts": 1797768942.890163,
+        "time": "2026-12-20T12:15:42Z",
+        "source": "suricata",
+        "kind": "http",
+        "src": "127.0.0.1",
+        "dst": "127.0.0.1:8080",
+        "detail": "/search?q=probe3"
+      },
+      {
+        "ts": 1797768942.890431,
+        "time": "2026-12-20T12:15:42Z",
+        "source": "suricata",
+        "kind": "fileinfo",
+        "src": "127.0.0.1",
+        "dst": "127.0.0.1:51572",
+        "detail": "/search"
+      },
+      {
+        "ts": 1797768942.890688,
+        "time": "2026-12-20T12:15:42Z",
+        "source": "suricata",
+        "kind": "flow",
+        "src": "127.0.0.1",
+        "dst": "127.0.0.1:8080",
+        "detail": ""
+      },
+      {
+        "ts": 1797768942.942669,
+        "time": "2026-12-20T12:15:42Z",
+        "source": "suricata",
+        "kind": "http",
+        "src": "127.0.0.1",
+        "dst": "127.0.0.1:8080",
+        "detail": "/search?q=probe4"
+      },
+      {
+        "ts": 1797768942.943539,
+        "time": "2026-12-20T12:15:42Z",
+        "source": "suricata",
+        "kind": "fileinfo",
+        "src": "127.0.0.1",
+        "dst": "127.0.0.1:51580",
+        "detail": "/search"
+      },
+      {
+        "ts": 1797768942.943568,
+        "time": "2026-12-20T12:15:42Z",
+        "source": "suricata",
+        "kind": "flow",
+        "src": "127.0.0.1",
+        "dst": "127.0.0.1:8080",
+        "detail": ""
+      },
+      {
+        "ts": 1797768942.995491,
+        "time": "2026-12-20T12:15:42Z",
+        "source": "suricata",
+        "kind": "http",
+        "src": "127.0.0.1",
+        "dst": "127.0.0.1:8080",
+        "detail": "/search?q=probe5"
+      },
+      {
+        "ts": 1797768942.996381,
+        "time": "2026-12-20T12:15:42Z",
+        "source": "suricata",
+        "kind": "fileinfo",
+        "src": "127.0.0.1",
+        "dst": "127.0.0.1:51584",
+        "detail": "/search"
+      },
+      {
+        "ts": 1797768942.996407,
+        "time": "2026-12-20T12:15:42Z",
+        "source": "suricata",
+        "kind": "flow",
+        "src": "127.0.0.1",
+        "dst": "127.0.0.1:8080",
+        "detail": ""
+      },
+      {
+        "ts": 1797768943.0,
+        "time": "2026-12-20T12:15:43Z",
+        "source": "web",
+        "kind": "access",
+        "src": "127.0.0.1",
+        "dst": "",
+        "detail": "/search?q=probe6"
+      },
+      {
+        "ts": 1797768943.0,
+        "time": "2026-12-20T12:15:43Z",
+        "source": "web",
+        "kind": "access",
+        "src": "127.0.0.1",
+        "dst": "",
+        "detail": "/search?q=probe7"
+      },
+      {
+        "ts": 1797768943.0,
+        "time": "2026-12-20T12:15:43Z",
+        "source": "web",
+        "kind": "access",
+        "src": "127.0.0.1",
+        "dst": "",
+        "detail": "/search?q=probe8"
+      },
+      {
+        "ts": 1797768943.0,
+        "time": "2026-12-20T12:15:43Z",
+        "source": "web",
+        "kind": "access",
+        "src": "127.0.0.1",
+        "dst": "",
+        "detail": "/search?q=probe9"
+      },
+      {
+        "ts": 1797768943.0,
+        "time": "2026-12-20T12:15:43Z",
+        "source": "web",
+        "kind": "access",
+        "src": "127.0.0.1",
+        "dst": "",
+        "detail": "/search?q=probe10"
+      },
+      {
+        "ts": 1797768943.0,
+        "time": "2026-12-20T12:15:43Z",
+        "source": "web",
+        "kind": "access",
+        "src": "127.0.0.1",
+        "dst": "",
+        "detail": "/search?q=probe11"
+      },
+      {
+        "ts": 1797768943.048359,
+        "time": "2026-12-20T12:15:43Z",
+        "source": "suricata",
+        "kind": "http",
+        "src": "127.0.0.1",
+        "dst": "127.0.0.1:8080",
+        "detail": "/search?q=probe6"
+      },
+      {
+        "ts": 1797768943.049101,
+        "time": "2026-12-20T12:15:43Z",
+        "source": "suricata",
+        "kind": "fileinfo",
+        "src": "127.0.0.1",
+        "dst": "127.0.0.1:51598",
+        "detail": "/search"
+      },
+      {
+        "ts": 1797768943.049132,
+        "time": "2026-12-20T12:15:43Z",
+        "source": "suricata",
+        "kind": "flow",
+        "src": "127.0.0.1",
+        "dst": "127.0.0.1:8080",
+        "detail": ""
+      },
+      {
+        "ts": 1797768943.100895,
+        "time": "2026-12-20T12:15:43Z",
+        "source": "suricata",
+        "kind": "http",
+        "src": "127.0.0.1",
+        "dst": "127.0.0.1:8080",
+        "detail": "/search?q=probe7"
+      },
+      {
+        "ts": 1797768943.101982,
+        "time": "2026-12-20T12:15:43Z",
+        "source": "suricata",
+        "kind": "fileinfo",
+        "src": "127.0.0.1",
+        "dst": "127.0.0.1:51608",
+        "detail": "/search"
+      },
+      {
+        "ts": 1797768943.102006,
+        "time": "2026-12-20T12:15:43Z",
+        "source": "suricata",
+        "kind": "flow",
+        "src": "127.0.0.1",
+        "dst": "127.0.0.1:8080",
+        "detail": ""
+      },
+      {
+        "ts": 1797768943.154916,
+        "time": "2026-12-20T12:15:43Z",
+        "source": "suricata",
+        "kind": "http",
+        "src": "127.0.0.1",
+        "dst": "127.0.0.1:8080",
+        "detail": "/search?q=probe8"
+      },
+      {
+        "ts": 1797768943.1552,
+        "time": "2026-12-20T12:15:43Z",
+        "source": "suricata",
+        "kind": "fileinfo",
+        "src": "127.0.0.1",
+        "dst": "127.0.0.1:51612",
+        "detail": "/search"
+      },
+      {
+        "ts": 1797768943.155222,
+        "time": "2026-12-20T12:15:43Z",
+        "source": "suricata",
+        "kind": "flow",
+        "src": "127.0.0.1",
+        "dst": "127.0.0.1:8080",
+        "detail": ""
+      },
+      {
+        "ts": 1797768943.207047,
+        "time": "2026-12-20T12:15:43Z",
+        "source": "suricata",
+        "kind": "http",
+        "src": "127.0.0.1",
+        "dst": "127.0.0.1:8080",
+        "detail": "/search?q=probe9"
+      },
+      {
+        "ts": 1797768943.207698,
+        "time": "2026-12-20T12:15:43Z",
+        "source": "suricata",
+        "kind": "fileinfo",
+        "src": "127.0.0.1",
+        "dst": "127.0.0.1:51624",
+        "detail": "/search"
+      },
+      {
+        "ts": 1797768943.207721,
+        "time": "2026-12-20T12:15:43Z",
+        "source": "suricata",
+        "kind": "flow",
+        "src": "127.0.0.1",
+        "dst": "127.0.0.1:8080",
+        "detail": ""
+      },
+      {
+        "ts": 1797768943.259211,
+        "time": "2026-12-20T12:15:43Z",
+        "source": "suricata",
+        "kind": "http",
+        "src": "127.0.0.1",
+        "dst": "127.0.0.1:8080",
+        "detail": "/search?q=probe10"
+      },
+      {
+        "ts": 1797768943.259897,
+        "time": "2026-12-20T12:15:43Z",
+        "source": "suricata",
+        "kind": "fileinfo",
+        "src": "127.0.0.1",
+        "dst": "127.0.0.1:51628",
+        "detail": "/search"
+      },
+      {
+        "ts": 1797768943.259922,
+        "time": "2026-12-20T12:15:43Z",
+        "source": "suricata",
+        "kind": "flow",
+        "src": "127.0.0.1",
+        "dst": "127.0.0.1:8080",
+        "detail": ""
+      },
+      {
+        "ts": 1797768943.312495,
+        "time": "2026-12-20T12:15:43Z",
+        "source": "suricata",
+        "kind": "http",
+        "src": "127.0.0.1",
+        "dst": "127.0.0.1:8080",
+        "detail": "/search?q=probe11"
+      },
+      {
+        "ts": 1797768943.313805,
+        "time": "2026-12-20T12:15:43Z",
+        "source": "suricata",
+        "kind": "fileinfo",
+        "src": "127.0.0.1",
+        "dst": "127.0.0.1:51634",
+        "detail": "/search"
+      },
+      {
+        "ts": 1797768943.31384,
+        "time": "2026-12-20T12:15:43Z",
+        "source": "suricata",
+        "kind": "flow",
+        "src": "127.0.0.1",
+        "dst": "127.0.0.1:8080",
+        "detail": ""
+      }
+    ],
+    "title": "High-velocity scanning from 127.0.0.1"
+  }
+]

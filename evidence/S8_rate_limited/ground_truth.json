@@ -1,0 +1,17 @@
+{
+  "scenario": "S8_rate_limited",
+  "target": "127.0.0.1",
+  "port": 8080,
+  "start_ts": 1797769108.4778159,
+  "first_malicious_ts": 1797769108.4778423,
+  "expected_rules": [],
+  "forbidden_rules": [
+    "SCAN_BURST",
+    "TOOL_CHAIN",
+    "AOF_USER_AGENT"
+  ],
+  "notes": "Spoofed UA with one request every 4 s: expected miss (boundary).",
+  "endpoint_telemetry": "emulated",
+  "end_ts": 1797769141.3094685,
+  "events": 32
+}

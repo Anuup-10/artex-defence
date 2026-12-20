@@ -1,0 +1,10 @@
+12/20/2026-07:15:39.275367  [**] [1:2026001:1] AOF User-Agent ARTEX agent [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 127.0.0.1:51444 -> 127.0.0.1:8080
+12/20/2026-07:15:39.286604  [**] [1:2026001:1] AOF User-Agent ARTEX agent [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 127.0.0.1:51502 -> 127.0.0.1:8080
+12/20/2026-07:15:39.288544  [**] [1:2026003:1] AOF User-Agent ARTEX enrich [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 127.0.0.1:51516 -> 127.0.0.1:8080
+12/20/2026-07:15:39.291239  [**] [1:2026003:1] AOF User-Agent ARTEX enrich [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 127.0.0.1:51526 -> 127.0.0.1:8080
+12/20/2026-07:15:39.295062  [**] [1:2026003:1] AOF User-Agent ARTEX enrich [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 127.0.0.1:51538 -> 127.0.0.1:8080
+12/20/2026-07:15:39.277428  [**] [1:2026001:1] AOF User-Agent ARTEX agent [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 127.0.0.1:51460 -> 127.0.0.1:8080
+12/20/2026-07:15:39.279472  [**] [1:2026001:1] AOF User-Agent ARTEX agent [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 127.0.0.1:51470 -> 127.0.0.1:8080
+12/20/2026-07:15:39.282437  [**] [1:2026001:1] AOF User-Agent ARTEX agent [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 127.0.0.1:51486 -> 127.0.0.1:8080
+12/20/2026-07:15:39.284701  [**] [1:2026001:1] AOF User-Agent ARTEX agent [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 127.0.0.1:51492 -> 127.0.0.1:8080
+12/20/2026-07:15:39.292793  [**] [1:2026003:1] AOF User-Agent ARTEX enrich [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 127.0.0.1:51528 -> 127.0.0.1:8080

@@ -1,0 +1,20 @@
+{
+  "meta": {
+    "events": 144,
+    "scenario": "S1_benign"
+  },
+  "summary": {
+    "findings": 0,
+    "incidents": 0,
+    "by_rule": {},
+    "by_layer": {},
+    "by_technique": {}
+  },
+  "limitations": [
+    "Results come from a controlled virtual lab with scripted scenarios and a small synthetic corpus, not from a production network or a commercial EDR benchmark.",
+    "Detection latency reported here is lab time-to-detect (first malicious event to alert) and must not be presented as live endpoint latency.",
+    "Encrypted HTTPS payloads are not inspected; only flow metadata (volumes, ports, timing) is available for TLS traffic.",
+    "Low-and-slow or rate-limited agents may fall below velocity thresholds; this is an acknowledged boundary of the behavioural layer.",
+    "Benign scanners, backups and administrative automation can resemble agentic behaviour and require allowlisting/tuning."
+  ]
+}

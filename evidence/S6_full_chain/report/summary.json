@@ -1,0 +1,96 @@
+{
+  "meta": {
+    "events": 137,
+    "scenario": "S6_full_chain"
+  },
+  "summary": {
+    "findings": 20,
+    "incidents": 1,
+    "by_rule": {
+      "AOF_USER_AGENT": 1,
+      "C2_OUTBOUND": 1,
+      "PERSISTENCE": 1,
+      "SCAN_BURST": 1,
+      "TOOL_CHAIN": 1,
+      "WEBSHELL_CHILD_PROCESS": 1,
+      "WEB_SHELL_DROP": 14
+    },
+    "by_layer": {
+      "behavioural": 3,
+      "signature": 17
+    },
+    "by_technique": {
+      "T1046": {
+        "count": 1,
+        "name": "Network Service Discovery"
+      },
+      "T1053.003": {
+        "count": 1,
+        "name": "Scheduled Task/Job: Cron"
+      },
+      "T1053.005": {
+        "count": 1,
+        "name": "Scheduled Task/Job: Scheduled Task"
+      },
+      "T1059.001": {
+        "count": 1,
+        "name": "Command and Scripting Interpreter: PowerShell"
+      },
+      "T1059.003": {
+        "count": 1,
+        "name": "Command and Scripting Interpreter: Windows Command Shell"
+      },
+      "T1059.004": {
+        "count": 1,
+        "name": "Command and Scripting Interpreter: Unix Shell"
+      },
+      "T1071.001": {
+        "count": 2,
+        "name": "Application Layer Protocol: Web Protocols"
+      },
+      "T1078": {
+        "count": 1,
+        "name": "Valid Accounts"
+      },
+      "T1105": {
+        "count": 15,
+        "name": "Ingress Tool Transfer"
+      },
+      "T1140": {
+        "count": 14,
+        "name": "Deobfuscate/Decode Files or Information"
+      },
+      "T1190": {
+        "count": 1,
+        "name": "Exploit Public-Facing Application"
+      },
+      "T1505.003": {
+        "count": 15,
+        "name": "Server Software Component: Web Shell"
+      },
+      "T1543.003": {
+        "count": 1,
+        "name": "Create or Modify System Process: Windows Service"
+      },
+      "T1547.001": {
+        "count": 1,
+        "name": "Registry Run Keys / Startup Folder"
+      },
+      "T1571": {
+        "count": 1,
+        "name": "Non-Standard Port"
+      },
+      "T1595.002": {
+        "count": 3,
+        "name": "Active Scanning: Vulnerability Scanning"
+      }
+    }
+  },
+  "limitations": [
+    "Results come from a controlled virtual lab with scripted scenarios and a small synthetic corpus, not from a production network or a commercial EDR benchmark.",
+    "Detection latency reported here is lab time-to-detect (first malicious event to alert) and must not be presented as live endpoint latency.",
+    "Encrypted HTTPS payloads are not inspected; only flow metadata (volumes, ports, timing) is available for TLS traffic.",
+    "Low-and-slow or rate-limited agents may fall below velocity thresholds; this is an acknowledged boundary of the behavioural layer.",
+    "Benign scanners, backups and administrative automation can resemble agentic behaviour and require allowlisting/tuning."
+  ]
+}

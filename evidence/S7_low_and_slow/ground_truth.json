@@ -1,0 +1,16 @@
+{
+  "scenario": "S7_low_and_slow",
+  "target": "127.0.0.1",
+  "port": 8080,
+  "start_ts": 1797768952.5560694,
+  "first_malicious_ts": 1797768952.5561106,
+  "expected_rules": [],
+  "forbidden_rules": [
+    "SCAN_BURST",
+    "TOOL_CHAIN"
+  ],
+  "notes": "One port every 5 s: below velocity thresholds; expected miss (boundary).",
+  "endpoint_telemetry": "emulated",
+  "end_ts": 1797769106.316033,
+  "events": 30
+}

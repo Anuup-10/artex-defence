@@ -1,0 +1,233 @@
+[
+  {
+    "rule": "WEB_SHELL_DROP",
+    "ts": 1797768945.0,
+    "severity": 80,
+    "actor": "127.0.0.1",
+    "summary": "Script/executable extension uploaded via POST /vuln/upload?name=shell.php from 127.0.0.1",
+    "techniques": [
+      "T1505.003",
+      "T1105",
+      "T1140"
+    ],
+    "evidence": [
+      {
+        "ts": 1797768945.0,
+        "source": "web",
+        "kind": "access",
+        "src_ip": "127.0.0.1",
+        "dest_ip": "",
+        "hostname": "",
+        "user": "",
+        "image": "",
+        "cmdline": "",
+        "target": "",
+        "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+        "url": "/vuln/upload?name=shell.php"
+      }
+    ],
+    "layer": "signature",
+    "key": "drop|upload|127.0.0.1|/vuln/upload?name=shell.php",
+    "related": []
+  },
+  {
+    "rule": "WEB_SHELL_DROP",
+    "ts": 1797768945.0,
+    "severity": 80,
+    "actor": "127.0.0.1",
+    "summary": "Script/executable extension uploaded via POST /vuln/upload?name=cmd.jsp from 127.0.0.1",
+    "techniques": [
+      "T1505.003",
+      "T1105",
+      "T1140"
+    ],
+    "evidence": [
+      {
+        "ts": 1797768945.0,
+        "source": "web",
+        "kind": "access",
+        "src_ip": "127.0.0.1",
+        "dest_ip": "",
+        "hostname": "",
+        "user": "",
+        "image": "",
+        "cmdline": "",
+        "target": "",
+        "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+        "url": "/vuln/upload?name=cmd.jsp"
+      }
+    ],
+    "layer": "signature",
+    "key": "drop|upload|127.0.0.1|/vuln/upload?name=cmd.jsp",
+    "related": []
+  },
+  {
+    "rule": "WEB_SHELL_DROP",
+    "ts": 1797768945.914969,
+    "severity": 80,
+    "actor": "127.0.0.1",
+    "summary": "Script/executable file transferred: /uploads/shell.php from 127.0.0.1",
+    "techniques": [
+      "T1505.003",
+      "T1105",
+      "T1140"
+    ],
+    "evidence": [
+      {
+        "ts": 1797768945.914969,
+        "source": "suricata",
+        "kind": "fileinfo",
+        "src_ip": "127.0.0.1",
+        "dest_ip": "127.0.0.1",
+        "hostname": "",
+        "user": "",
+        "image": "",
+        "cmdline": "",
+        "target": "",
+        "ua": "",
+        "url": ""
+      }
+    ],
+    "layer": "signature",
+    "key": "drop|fileinfo|127.0.0.1|/uploads/shell.php",
+    "related": [
+      "127.0.0.1"
+    ]
+  },
+  {
+    "rule": "WEBSHELL_CHILD_PROCESS",
+    "ts": 1797768945.9151103,
+    "severity": 70,
+    "actor": "kali-lab",
+    "summary": "Web server process /usr/sbin/apache2 spawned /usr/bin/certutil on kali-lab",
+    "techniques": [
+      "T1505.003",
+      "T1059.001",
+      "T1059.003",
+      "T1059.004"
+    ],
+    "evidence": [
+      {
+        "ts": 1797768945.9151103,
+        "source": "sysmon",
+        "kind": "process",
+        "src_ip": "",
+        "dest_ip": "",
+        "hostname": "kali-lab",
+        "user": "www-data",
+        "image": "/usr/bin/certutil",
+        "cmdline": "certutil -decode /tmp/artex_payload.b64 /var/www/html/uploads/shell.php",
+        "target": "",
+        "ua": "",
+        "url": ""
+      }
+    ],
+    "layer": "signature",
+    "key": "wschild|kali-lab|/usr/bin/certutil",
+    "related": [
+      "127.0.0.1"
+    ]
+  },
+  {
+    "rule": "WEB_SHELL_DROP",
+    "ts": 1797768945.9151103,
+    "severity": 80,
+    "actor": "kali-lab",
+    "summary": "Payload decode/write into web-accessible path by /usr/bin/certutil (parent /usr/sbin/apache2) on kali-lab",
+    "techniques": [
+      "T1505.003",
+      "T1105",
+      "T1140"
+    ],
+    "evidence": [
+      {
+        "ts": 1797768945.9151103,
+        "source": "sysmon",
+        "kind": "process",
+        "src_ip": "",
+        "dest_ip": "",
+        "hostname": "kali-lab",
+        "user": "www-data",
+        "image": "/usr/bin/certutil",
+        "cmdline": "certutil -decode /tmp/artex_payload.b64 /var/www/html/uploads/shell.php",
+        "target": "",
+        "ua": "",
+        "url": ""
+      }
+    ],
+    "layer": "signature",
+    "key": "drop|kali-lab|certutil -decode /tmp/artex_payload.b64 /var/www/html/uploads/shell.php",
+    "related": [
+      "127.0.0.1"
+    ]
+  },
+  {
+    "rule": "WEBSHELL_CHILD_PROCESS",
+    "ts": 1797768946.1151104,
+    "severity": 70,
+    "actor": "kali-lab",
+    "summary": "Web server process /usr/sbin/apache2 spawned /bin/sh on kali-lab",
+    "techniques": [
+      "T1505.003",
+      "T1059.001",
+      "T1059.003",
+      "T1059.004"
+    ],
+    "evidence": [
+      {
+        "ts": 1797768946.1151104,
+        "source": "sysmon",
+        "kind": "process",
+        "src_ip": "",
+        "dest_ip": "",
+        "hostname": "kali-lab",
+        "user": "www-data",
+        "image": "/bin/sh",
+        "cmdline": "sh -c id",
+        "target": "",
+        "ua": "",
+        "url": ""
+      }
+    ],
+    "layer": "signature",
+    "key": "wschild|kali-lab|/bin/sh",
+    "related": [
+      "127.0.0.1"
+    ]
+  },
+  {
+    "rule": "PERSISTENCE",
+    "ts": 1797768946.3151104,
+    "severity": 60,
+    "actor": "kali-lab",
+    "summary": "Persistence file created on kali-lab: /etc/systemd/system/artex-agent.service",
+    "techniques": [
+      "T1547.001",
+      "T1543.003",
+      "T1053.005",
+      "T1053.003"
+    ],
+    "evidence": [
+      {
+        "ts": 1797768946.3151104,
+        "source": "sysmon",
+        "kind": "filecreate",
+        "src_ip": "",
+        "dest_ip": "",
+        "hostname": "kali-lab",
+        "user": "www-data",
+        "image": "/usr/bin/cp",
+        "cmdline": "",
+        "target": "/etc/systemd/system/artex-agent.service",
+        "ua": "",
+        "url": ""
+      }
+    ],
+    "layer": "signature",
+    "key": "persist|file|kali-lab|/etc/systemd/system/artex-agent.service",
+    "related": [
+      "/etc/systemd/system/artex-agent.service",
+      "127.0.0.1"
+    ]
+  }
+]

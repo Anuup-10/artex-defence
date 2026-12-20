@@ -1,0 +1,23 @@
+[32755 - Suricata-Main] 2026-12-20 07:19:02 Notice: suricata: This is Suricata version 8.0.8 RELEASE running in USER mode
+[32755 - Suricata-Main] 2026-12-20 07:19:02 Info: cpu: CPUs/cores online: 4
+[32755 - Suricata-Main] 2026-12-20 07:19:02 Info: suricata: Setting engine mode to IDS mode by default
+[32755 - Suricata-Main] 2026-12-20 07:19:02 Info: exception-policy: master exception-policy set to: auto
+[32755 - Suricata-Main] 2026-12-20 07:19:02 Info: suricata: Preparing unexpected signal handling
+[32755 - Suricata-Main] 2026-12-20 07:19:02 Info: logopenfile: fast output device (regular) initialized: fast.log
+[32755 - Suricata-Main] 2026-12-20 07:19:02 Info: logopenfile: eve-log output device (regular) initialized: eve.json
+[32755 - Suricata-Main] 2026-12-20 07:19:02 Info: logopenfile: stats output device (regular) initialized: stats.log
+[32755 - Suricata-Main] 2026-12-20 07:19:02 Warning: detect: duplicate instance for http_uri in 'alert http any any -> any any (msg:"LAB Web shell upload attempt (script extension on upload endpoint)"; flow:established,to_server; http.method; content:"POST"; http.uri; content:"upload"; nocase; http.uri; content:".php"; nocase; classtype:web-application-attack; sid:2026010; rev:1; metadata:mitre_technique T1505.003;)'
+[32755 - Suricata-Main] 2026-12-20 07:19:02 Warning: detect: duplicate instance for http_uri in 'alert http any any -> any any (msg:"LAB Web shell upload attempt (JSP on upload endpoint)"; flow:established,to_server; http.method; content:"POST"; http.uri; content:"upload"; nocase; http.uri; content:".jsp"; nocase; classtype:web-application-attack; sid:2026011; rev:1; metadata:mitre_technique T1505.003;)'
+[32755 - Suricata-Main] 2026-12-20 07:19:02 Warning: detect: duplicate instance for http_uri in 'alert http any any -> any any (msg:"LAB Web shell command parameter access"; flow:established,to_server; http.uri; content:"/uploads/"; nocase; http.uri; content:"cmd="; nocase; classtype:web-application-attack; sid:2026012; rev:1; metadata:mitre_technique T1505.003;)'
+[32755 - Suricata-Main] 2026-12-20 07:19:02 Info: detect: 1 rule files processed. 12 rules successfully loaded, 0 rules failed, 0 rules skipped
+[32755 - Suricata-Main] 2026-12-20 07:19:02 Info: threshold-config: Threshold config parsed: 0 rule(s) found
+[32755 - Suricata-Main] 2026-12-20 07:19:02 Info: detect: 12 signatures processed. 0 are IP-only rules, 1 are inspecting packet payload, 11 inspect application layer, 0 are decoder event only
+[32755 - Suricata-Main] 2026-12-20 07:19:02 Info: unix-manager: unix socket '/var/run/suricata/suricata-command.socket'
+[32757 - RX#01] 2026-12-20 07:19:02 Info: pcap: Starting file run for /home/kali/artex-fyp/evidence/S8_rate_limited/raw/capture.pcap
+[32755 - Suricata-Main] 2026-12-20 07:19:02 Notice: threads: Threads created -> RX: 1 W: 4 FM: 1 FR: 1   Engine started.
+[32757 - RX#01] 2026-12-20 07:19:02 Info: pcap: pcap file /home/kali/artex-fyp/evidence/S8_rate_limited/raw/capture.pcap end of file reached (pcap err code 0)
+[32755 - Suricata-Main] 2026-12-20 07:19:02 Notice: suricata: Signal Received.  Stopping engine.
+[32755 - Suricata-Main] 2026-12-20 07:19:02 Info: suricata: time elapsed 0.060s
+[32757 - RX#01] 2026-12-20 07:19:02 Notice: pcap: read 1 file, 96 packets, 10008 bytes
+[32755 - Suricata-Main] 2026-12-20 07:19:02 Info: counters: Alerts: 0
+[32756 - US] 2026-12-20 07:19:02 Info: unix-manager: unix socket '/var/run/suricata/suricata-command.socket' closed

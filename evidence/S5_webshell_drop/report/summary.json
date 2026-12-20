@@ -1,0 +1,67 @@
+{
+  "meta": {
+    "events": 20,
+    "scenario": "S5_webshell_drop"
+  },
+  "summary": {
+    "findings": 7,
+    "incidents": 1,
+    "by_rule": {
+      "PERSISTENCE": 1,
+      "WEBSHELL_CHILD_PROCESS": 2,
+      "WEB_SHELL_DROP": 4
+    },
+    "by_layer": {
+      "signature": 7
+    },
+    "by_technique": {
+      "T1053.003": {
+        "count": 1,
+        "name": "Scheduled Task/Job: Cron"
+      },
+      "T1053.005": {
+        "count": 1,
+        "name": "Scheduled Task/Job: Scheduled Task"
+      },
+      "T1059.001": {
+        "count": 2,
+        "name": "Command and Scripting Interpreter: PowerShell"
+      },
+      "T1059.003": {
+        "count": 2,
+        "name": "Command and Scripting Interpreter: Windows Command Shell"
+      },
+      "T1059.004": {
+        "count": 2,
+        "name": "Command and Scripting Interpreter: Unix Shell"
+      },
+      "T1105": {
+        "count": 4,
+        "name": "Ingress Tool Transfer"
+      },
+      "T1140": {
+        "count": 4,
+        "name": "Deobfuscate/Decode Files or Information"
+      },
+      "T1505.003": {
+        "count": 6,
+        "name": "Server Software Component: Web Shell"
+      },
+      "T1543.003": {
+        "count": 1,
+        "name": "Create or Modify System Process: Windows Service"
+      },
+      "T1547.001": {
+        "count": 1,
+        "name": "Registry Run Keys / Startup Folder"
+      }
+    }
+  },
+  "limitations": [
+    "Results come from a controlled virtual lab with scripted scenarios and a small synthetic corpus, not from a production network or a commercial EDR benchmark.",
+    "Detection latency reported here is lab time-to-detect (first malicious event to alert) and must not be presented as live endpoint latency.",
+    "Encrypted HTTPS payloads are not inspected; only flow metadata (volumes, ports, timing) is available for TLS traffic.",
+    "Low-and-slow or rate-limited agents may fall below velocity thresholds; this is an acknowledged boundary of the behavioural layer.",
+    "Benign scanners, backups and administrative automation can resemble agentic behaviour and require allowlisting/tuning."
+  ]
+}

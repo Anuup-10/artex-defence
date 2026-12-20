@@ -1,0 +1,46 @@
+{
+  "generated_utc": "2026-12-20T12:15:51Z",
+  "meta": {
+    "events": 137,
+    "scenario": "S6_full_chain"
+  },
+  "artifacts": [
+    {
+      "file": "alerts.json",
+      "bytes": 44164,
+      "sha256": "a2ead1e97c86fa44fd363cff1aff888f7878e97a12d152116d5a8a51e0e31584"
+    },
+    {
+      "file": "incidents.json",
+      "bytes": 85409,
+      "sha256": "c76e2c14293d5781551f76b5a7f8bee8a9bf0e765930cfb70fbc36531ad63007"
+    },
+    {
+      "file": "summary.json",
+      "bytes": 2792,
+      "sha256": "fcb96a0b3a330b6e7a7b9c6eb1b96f579f8eab32df57f9a7d36a5428e398b232"
+    },
+    {
+      "file": "timeline.csv",
+      "bytes": 14042,
+      "sha256": "ed2ad44b2617acf9e7e96d7d9feb814520554ff630146961df570f7eab1662c8"
+    },
+    {
+      "file": "iocs.csv",
+      "bytes": 1518,
+      "sha256": "6b1819fd56eb4447829008b79fa0e0c7112258685f1e7ced01210cecda4b3930"
+    },
+    {
+      "file": "report.html",
+      "bytes": 26752,
+      "sha256": "3ab9bc556715f7abf604f623893e403c473ed72c967db3bf9356b3a23c52c466"
+    }
+  ],
+  "limitations": [
+    "Results come from a controlled virtual lab with scripted scenarios and a small synthetic corpus, not from a production network or a commercial EDR benchmark.",
+    "Detection latency reported here is lab time-to-detect (first malicious event to alert) and must not be presented as live endpoint latency.",
+    "Encrypted HTTPS payloads are not inspected; only flow metadata (volumes, ports, timing) is available for TLS traffic.",
+    "Low-and-slow or rate-limited agents may fall below velocity thresholds; this is an acknowledged boundary of the behavioural layer.",
+    "Benign scanners, backups and administrative automation can resemble agentic behaviour and require allowlisting/tuning."
+  ]
+}

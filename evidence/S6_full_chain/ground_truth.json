@@ -1,0 +1,21 @@
+{
+  "scenario": "S6_full_chain",
+  "target": "127.0.0.1",
+  "port": 8080,
+  "start_ts": 1797768948.1008816,
+  "first_malicious_ts": 1797768948.100902,
+  "expected_rules": [
+    "AOF_USER_AGENT",
+    "SCAN_BURST",
+    "WEB_SHELL_DROP",
+    "WEBSHELL_CHILD_PROCESS",
+    "PERSISTENCE",
+    "C2_OUTBOUND",
+    "TOOL_CHAIN"
+  ],
+  "forbidden_rules": [],
+  "notes": "Full ARTEX-style chain: scan, exploit, web shell, C2 callback.",
+  "endpoint_telemetry": "emulated",
+  "end_ts": 1797768950.4670553,
+  "events": 137
+}

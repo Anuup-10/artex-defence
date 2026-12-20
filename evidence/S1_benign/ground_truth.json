@@ -1,0 +1,13 @@
+{
+  "scenario": "S1_benign",
+  "target": "127.0.0.1",
+  "port": 8080,
+  "start_ts": 1797768909.4004922,
+  "first_malicious_ts": null,
+  "expected_rules": [],
+  "forbidden_rules": [],
+  "notes": "Benign browsing baseline; any finding is a false positive.",
+  "endpoint_telemetry": "emulated",
+  "end_ts": 1797768932.047088,
+  "events": 144
+}

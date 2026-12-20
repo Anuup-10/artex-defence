@@ -1,0 +1,17 @@
+{
+  "scenario": "S5_webshell_drop",
+  "target": "127.0.0.1",
+  "port": 8080,
+  "start_ts": 1797768945.5047536,
+  "first_malicious_ts": 1797768945.5047674,
+  "expected_rules": [
+    "WEB_SHELL_DROP",
+    "WEBSHELL_CHILD_PROCESS",
+    "PERSISTENCE"
+  ],
+  "forbidden_rules": [],
+  "notes": "Web shell uploaded through the simulated unrestricted upload endpoint plus emulated Sysmon certutil -decode and systemd unit.",
+  "endpoint_telemetry": "emulated",
+  "end_ts": 1797768945.915442,
+  "events": 20
+}

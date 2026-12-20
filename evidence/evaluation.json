@@ -1,0 +1,230 @@
+{
+  "per_scenario": [
+    {
+      "scenario": "S1_benign",
+      "expected": [],
+      "detected": [],
+      "tp_rules": [],
+      "fn_rules": [],
+      "fp_rules": [],
+      "forbidden_hit": [],
+      "out_of_scope_rules": [],
+      "time_to_detect_s": {},
+      "notes": "Benign browsing baseline; any finding is a false positive.",
+      "events": 144
+    },
+    {
+      "scenario": "S2_plain_scan",
+      "expected": [
+        "SCAN_BURST"
+      ],
+      "detected": [
+        "SCAN_BURST"
+      ],
+      "tp_rules": [
+        "SCAN_BURST"
+      ],
+      "fn_rules": [],
+      "fp_rules": [],
+      "forbidden_hit": [],
+      "out_of_scope_rules": [],
+      "time_to_detect_s": {
+        "SCAN_BURST": 0.289
+      },
+      "notes": "Plain TCP connect scan of 60 ports; no AOF User-Agent.",
+      "events": 60
+    },
+    {
+      "scenario": "S3_artex_ua_scan",
+      "expected": [
+        "AOF_USER_AGENT",
+        "SCAN_BURST"
+      ],
+      "detected": [
+        "AOF_USER_AGENT",
+        "SCAN_BURST"
+      ],
+      "tp_rules": [
+        "AOF_USER_AGENT",
+        "SCAN_BURST"
+      ],
+      "fn_rules": [],
+      "fp_rules": [],
+      "forbidden_hit": [],
+      "out_of_scope_rules": [],
+      "time_to_detect_s": {
+        "AOF_USER_AGENT": 0.955,
+        "SCAN_BURST": 0.286
+      },
+      "notes": "ARTEX User-Agents plus connect scan.",
+      "events": 110
+    },
+    {
+      "scenario": "S4_spoofed_ua",
+      "expected": [
+        "SCAN_BURST"
+      ],
+      "detected": [
+        "SCAN_BURST"
+      ],
+      "tp_rules": [
+        "SCAN_BURST"
+      ],
+      "fn_rules": [],
+      "fp_rules": [],
+      "forbidden_hit": [],
+      "out_of_scope_rules": [],
+      "time_to_detect_s": {
+        "SCAN_BURST": 0.289
+      },
+      "notes": "Same behaviour as S3 but with a browser User-Agent; only the behavioural layer can see it.",
+      "events": 108
+    },
+    {
+      "scenario": "S5_webshell_drop",
+      "expected": [
+        "PERSISTENCE",
+        "WEBSHELL_CHILD_PROCESS",
+        "WEB_SHELL_DROP"
+      ],
+      "detected": [
+        "PERSISTENCE",
+        "WEBSHELL_CHILD_PROCESS",
+        "WEB_SHELL_DROP"
+      ],
+      "tp_rules": [
+        "PERSISTENCE",
+        "WEBSHELL_CHILD_PROCESS",
+        "WEB_SHELL_DROP"
+      ],
+      "fn_rules": [],
+      "fp_rules": [],
+      "forbidden_hit": [],
+      "out_of_scope_rules": [],
+      "time_to_detect_s": {
+        "PERSISTENCE": 0.81,
+        "WEBSHELL_CHILD_PROCESS": 0.41,
+        "WEB_SHELL_DROP": 0.0
+      },
+      "notes": "Web shell uploaded through the simulated unrestricted upload endpoint plus emulated Sysmon certutil -decode and systemd unit.",
+      "events": 20
+    },
+    {
+      "scenario": "S6_full_chain",
+      "expected": [
+        "AOF_USER_AGENT",
+        "C2_OUTBOUND",
+        "PERSISTENCE",
+        "SCAN_BURST",
+        "TOOL_CHAIN",
+        "WEBSHELL_CHILD_PROCESS",
+        "WEB_SHELL_DROP"
+      ],
+      "detected": [
+        "AOF_USER_AGENT",
+        "C2_OUTBOUND",
+        "PERSISTENCE",
+        "SCAN_BURST",
+        "TOOL_CHAIN",
+        "WEBSHELL_CHILD_PROCESS",
+        "WEB_SHELL_DROP"
+      ],
+      "tp_rules": [
+        "AOF_USER_AGENT",
+        "C2_OUTBOUND",
+        "PERSISTENCE",
+        "SCAN_BURST",
+        "TOOL_CHAIN",
+        "WEBSHELL_CHILD_PROCESS",
+        "WEB_SHELL_DROP"
+      ],
+      "fn_rules": [],
+      "fp_rules": [],
+      "forbidden_hit": [],
+      "out_of_scope_rules": [],
+      "time_to_detect_s": {
+        "AOF_USER_AGENT": 0.0,
+        "C2_OUTBOUND": 1.463,
+        "PERSISTENCE": 1.362,
+        "SCAN_BURST": 0.286,
+        "TOOL_CHAIN": 2.065,
+        "WEBSHELL_CHILD_PROCESS": 1.262,
+        "WEB_SHELL_DROP": 0.0
+      },
+      "notes": "Full ARTEX-style chain: scan, exploit, web shell, C2 callback.",
+      "events": 137
+    },
+    {
+      "scenario": "S7_low_and_slow",
+      "expected": [],
+      "detected": [],
+      "tp_rules": [],
+      "fn_rules": [],
+      "fp_rules": [],
+      "forbidden_hit": [],
+      "out_of_scope_rules": [],
+      "time_to_detect_s": {},
+      "notes": "One port every 5 s: below velocity thresholds; expected miss (boundary).",
+      "events": 30
+    },
+    {
+      "scenario": "S8_rate_limited",
+      "expected": [],
+      "detected": [],
+      "tp_rules": [],
+      "fn_rules": [],
+      "fp_rules": [],
+      "forbidden_hit": [],
+      "out_of_scope_rules": [],
+      "time_to_detect_s": {},
+      "notes": "Spoofed UA with one request every 4 s: expected miss (boundary).",
+      "events": 32
+    }
+  ],
+  "combined": {
+    "scenarios": 8,
+    "scenarios_fully_detected": 8,
+    "tp_rules": 14,
+    "fn_rules": 0,
+    "fp_rules": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "forbidden_hits": 0
+  },
+  "ablation": {
+    "signature_only": {
+      "scenarios": 8,
+      "scenarios_fully_detected": 8,
+      "tp_rules": 8,
+      "fn_rules": 0,
+      "fp_rules": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "forbidden_hits": 0
+    },
+    "behavioural_only": {
+      "scenarios": 8,
+      "scenarios_fully_detected": 8,
+      "tp_rules": 6,
+      "fn_rules": 0,
+      "fp_rules": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "forbidden_hits": 0
+    },
+    "combined": {
+      "scenarios": 8,
+      "scenarios_fully_detected": 8,
+      "tp_rules": 14,
+      "fn_rules": 0,
+      "fp_rules": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "forbidden_hits": 0
+    }
+  }
+}

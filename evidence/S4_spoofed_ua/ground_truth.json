@@ -1,0 +1,15 @@
+{
+  "scenario": "S4_spoofed_ua",
+  "target": "127.0.0.1",
+  "port": 8080,
+  "start_ts": 1797768941.4950006,
+  "first_malicious_ts": 1797768941.4950204,
+  "expected_rules": [
+    "SCAN_BURST"
+  ],
+  "forbidden_rules": [],
+  "notes": "Same behaviour as S3 but with a browser User-Agent; only the behavioural layer can see it.",
+  "endpoint_telemetry": "emulated",
+  "end_ts": 1797768943.3645363,
+  "events": 108
+}
