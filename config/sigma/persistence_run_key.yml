@@ -1,0 +1,24 @@
+title: Persistence via Run Key, Service, Cron or Systemd Unit
+id: 5f0f2c1e-artex-0005
+status: experimental
+description: Registry Run key or service creation (Windows), crontab or systemd unit pointing to user-writable paths (Linux).
+author: ARTEX Behavioural IDS (FYP)
+date: 2026/12/20
+logsource:
+  category: registry_set
+  product: windows
+detection:
+  selection_run:
+    TargetObject|contains: '\CurrentVersion\Run'
+  selection_service:
+    CommandLine|contains|all:
+      - 'sc'
+      - 'create'
+  condition: selection_run or selection_service
+falsepositives:
+  - Legitimate software installers
+level: medium
+tags:
+  - attack.persistence
+  - attack.t1547.001
+  - attack.t1543.003

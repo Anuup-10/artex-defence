@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ARTEX Behavioural IDS lab reference Sysmon configuration (Sysmon 15+, schema 4.90).
+
+  This is a lab reference configuration for the optional Windows 11 VMware guest.
+  It is NOT required for the main lab run: the lab endpoint telemetry in
+  evidence/<scenario>/raw/endpoint.jsonl is emulated JSON-lines in the Sysmon
+  event shape written by mock_agent/agent.py on the Kali host. The Sysmon XML
+  parser in engine/ingest.py (events_from_sysmon) accepts real Sysmon exports
+  produced with this configuration, so the same engine rules can be exercised
+  against a Windows endpoint.
+
+  Install from an elevated prompt in the Windows guest (Sysmon must be present):
+      sysmon64.exe -accepteula -i sysmonconfig.xml
+  Update an existing installation with:
+      sysmon64.exe -c sysmonconfig.xml
+
+  Event IDs captured and parsed by engine/ingest.py:
+    1   ProcessCreate  -> kind "process"    (Image, CommandLine, ParentImage, User)
+    3   NetworkConnect -> kind "netconnect" (DestinationIp, DestinationPort, Protocol, Image)
+    11  FileCreate     -> kind "filecreate" (TargetFilename, Image)
+    13  RegistryEvent  -> kind "registry"   (TargetObject, Details; EventID 13 = value set)
+    19/20/21 WmiEvent  -> kind "other"      (generic WMI event)
+    22  DnsQuery       -> kind "dns"        (QueryName, QueryResults)
+  Sysmon emits EventID 13 under the <RegistryEvent> config element and
+  EventIDs 19/20/21 under the <WmiEvent> config element. Other Sysmon EventIDs
+  are ignored by engine/ingest.py.
+-->
+<Sysmon schemaversion="4.90">
+  <HashAlgorithms>sha256</HashAlgorithms>
+  <EventFiltering>
+    <!-- Event ID 1: log every process creation. No exclusions in the lab. -->
+    <RuleGroup name="" groupRelation="or">
+      <ProcessCreate onmatch="exclude">
+      </ProcessCreate>
+    </RuleGroup>
+
+    <!-- Event ID 3: log every network connection (the lab is loopback / private only). -->
+    <RuleGroup name="" groupRelation="or">
+      <NetworkConnect onmatch="exclude">
+      </NetworkConnect>
+    </RuleGroup>
+
+    <!-- Event ID 11: file creation in web root, temp directories and Startup folders. -->
+    <RuleGroup name="" groupRelation="or">
+      <FileCreate onmatch="include">
+        <Rule groupRelation="or">
+          <TargetFilename condition="contains">C:\inetpub\wwwroot\</TargetFilename>
+          <TargetFilename condition="contains">\AppData\Local\Temp\</TargetFilename>
+          <TargetFilename condition="contains">\Windows\Temp\</TargetFilename>
+          <TargetFilename condition="contains">\Start Menu\Programs\Startup\</TargetFilename>
+        </Rule>
+      </FileCreate>
+    </RuleGroup>
+
+    <!-- Event IDs 12/13/14 (the engine reads EventID 13): registry values under Run keys. -->
+    <RuleGroup name="" groupRelation="or">
+      <RegistryEvent onmatch="include">
+        <Rule groupRelation="or">
+          <TargetObject condition="contains">\CurrentVersion\Run</TargetObject>
+          <TargetObject condition="contains">\CurrentVersion\RunOnce</TargetObject>
+          <TargetObject condition="contains">\CurrentVersion\Policies\Explorer\Run</TargetObject>
+        </Rule>
+      </RegistryEvent>
+    </RuleGroup>
+
+    <!-- Event IDs 19/20/21: WMI event filter, consumer and binding. Log all. -->
+    <RuleGroup name="" groupRelation="or">
+      <WmiEvent onmatch="exclude">
+      </WmiEvent>
+    </RuleGroup>
+
+    <!-- Event ID 22: DNS queries. Log all. -->
+    <RuleGroup name="" groupRelation="or">
+      <DnsQuery onmatch="exclude">
+      </DnsQuery>
+    </RuleGroup>
+  </EventFiltering>
+</Sysmon>

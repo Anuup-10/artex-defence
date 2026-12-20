@@ -1,0 +1,29 @@
+title: Encoded PowerShell Execution
+id: 5f0f2c1e-artex-0004
+status: experimental
+description: PowerShell invoked with an encoded command or FromBase64String.
+author: ARTEX Behavioural IDS (FYP)
+date: 2026/12/20
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_enc:
+    CommandLine|contains:
+      - '-encodedcommand'
+      - ' -enc '
+      - ' -e '
+      - 'FromBase64String'
+  selection_image:
+    Image|endswith:
+      - '\powershell.exe'
+      - '\pwsh.exe'
+  condition: selection_image and selection_enc
+falsepositives:
+  - Software installers and management scripts that use encoded commands
+level: medium
+tags:
+  - attack.execution
+  - attack.t1059.001
+  - attack.defense_evasion
+  - attack.t1140

@@ -1,0 +1,50 @@
+%YAML 1.1
+---
+# ARTEX lab - minimal Suricata reference configuration.
+#
+# REFERENCE COPY FOR DOCUMENTATION ONLY. scripts/run_scenarios.py does NOT use this
+# file: it runs the distro default /etc/suricata/suricata.yaml (guaranteed present
+# on Kali) with the lab rules loaded explicitly via -S, replaying the captured pcap
+# offline:
+#
+#   sudo -n suricata -c /etc/suricata/suricata.yaml \
+#                    -S config/suricata/lab.rules \
+#                    -r <raw>/capture.pcap -l <raw> -k none
+#
+# This snippet shows the minimal settings the lab relies on (EVE JSON output with
+# flow, http, dns, tls and alert records; the lab.rules file). It replaces the
+# earlier stub, which ended with an invalid "%include suricata.yaml.default"
+# line and had no EVE output configuration. If you ever want to run Suricata
+# with this file instead, copy it next to lab.rules and pass it with -c.
+
+vars:
+  address-groups:
+    HOME_NET: "[127.0.0.0/8,192.168.0.0/16,10.0.0.0/8,172.16.0.0/12]"
+    EXTERNAL_NET: "!$HOME_NET"
+    HTTP_SERVERS: "$HOME_NET"
+    DNS_SERVERS: "$HOME_NET"
+  port-groups:
+    HTTP_PORTS: "80"
+    SHELLCODE_PORTS: "!80"
+    ORACLE_PORTS: 1521
+    SSH_PORTS: 22
+
+default-rule-path: /etc/suricata/rules
+rule-files:
+  - lab.rules
+
+classification-file: /etc/suricata/classification.config
+reference-config-file: /etc/suricata/reference.config
+
+# EVE JSON output: engine/ingest.py events_from_suricata() consumes these types.
+outputs:
+  - eve-log:
+      enabled: yes
+      filetype: regular
+      filename: eve.json
+      types:
+        - alert
+        - http
+        - dns
+        - tls
+        - flow

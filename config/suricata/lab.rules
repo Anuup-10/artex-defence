@@ -1,0 +1,21 @@
+# Suricata rules for the ARTEX lab sensor (loopback / lab-only traffic).
+# These are the network signature layer; the Python engine adds the behavioural layer.
+
+alert http any any -> any any (msg:"AOF User-Agent ARTEX agent"; flow:established,to_server; http.user_agent; content:"artex-agent"; nocase; fast_pattern; classtype:trojan-activity; sid:2026001; rev:1; metadata:aof_family ARTEX, mitre_technique T1595.002;)
+alert http any any -> any any (msg:"AOF User-Agent ARTEX judge"; flow:established,to_server; http.user_agent; content:"artex-judge-"; nocase; classtype:trojan-activity; sid:2026002; rev:1; metadata:aof_family ARTEX, mitre_technique T1595.002;)
+alert http any any -> any any (msg:"AOF User-Agent ARTEX enrich"; flow:established,to_server; http.user_agent; content:"artex-enrich/"; nocase; classtype:trojan-activity; sid:2026003; rev:1; metadata:aof_family ARTEX, mitre_technique T1595.002;)
+alert http any any -> any any (msg:"AOF User-Agent norma/0.4"; flow:established,to_server; http.user_agent; content:"norma/0.4"; nocase; classtype:trojan-activity; sid:2026004; rev:1; metadata:aof_family ARTEX, mitre_technique T1595.002;)
+alert http any any -> any any (msg:"AOF User-Agent AntiFox enrich"; flow:established,to_server; http.user_agent; content:"antifox-enrich/"; nocase; classtype:trojan-activity; sid:2026005; rev:1; metadata:aof_family AntiFox, mitre_technique T1595.002;)
+alert http any any -> any any (msg:"AOF User-Agent ScopeWeaver"; flow:established,to_server; http.user_agent; content:"scopeweaver"; nocase; classtype:trojan-activity; sid:2026006; rev:1; metadata:aof_family ScopeWeaver, mitre_technique T1595.002;)
+alert http any any -> any any (msg:"AOF User-Agent CyberStrikeAI WebShell"; flow:established,to_server; http.user_agent; content:"cyberstrikeai-webshell/"; nocase; classtype:trojan-activity; sid:2026007; rev:1; metadata:aof_family CyberStrikeAI, mitre_technique T1595.002;)
+alert http any any -> any any (msg:"AOF User-Agent HexStrike"; flow:established,to_server; http.user_agent; content:"hexstrike-"; nocase; classtype:trojan-activity; sid:2026008; rev:1; metadata:aof_family HexStrike, mitre_technique T1595.002;)
+
+# Web shell upload: POST to an upload-like endpoint with a script extension in the URI
+alert http any any -> any any (msg:"LAB Web shell upload attempt (script extension on upload endpoint)"; flow:established,to_server; http.method; content:"POST"; http.uri; content:"upload"; nocase; http.uri; content:".php"; nocase; classtype:web-application-attack; sid:2026010; rev:1; metadata:mitre_technique T1505.003;)
+alert http any any -> any any (msg:"LAB Web shell upload attempt (JSP on upload endpoint)"; flow:established,to_server; http.method; content:"POST"; http.uri; content:"upload"; nocase; http.uri; content:".jsp"; nocase; classtype:web-application-attack; sid:2026011; rev:1; metadata:mitre_technique T1505.003;)
+
+# Web shell access pattern: cmd parameter on a script under /uploads/
+alert http any any -> any any (msg:"LAB Web shell command parameter access"; flow:established,to_server; http.uri; content:"/uploads/"; nocase; http.uri; content:"cmd="; nocase; classtype:web-application-attack; sid:2026012; rev:1; metadata:mitre_technique T1505.003;)
+
+# Non-standard C2 port
+alert tcp any any -> any 4444 (msg:"LAB Outbound TCP to port 4444 (C2 callback)"; flow:to_server,established; content:"|69 64 3b|"; depth:3; classtype:trojan-activity; sid:2026020; rev:1; metadata:mitre_technique T1071.001;)

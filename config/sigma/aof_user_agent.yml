@@ -1,0 +1,28 @@
+title: Potential Agentic Offensive Framework User Agent
+id: 5f0f2c1e-artex-0001
+status: experimental
+description: Detects User-Agent strings published for ARTEX and related agentic offensive frameworks.
+author: ARTEX Behavioural IDS (FYP)
+date: 2026/12/20
+logsource:
+  category: webserver
+  product: suricata
+detection:
+  selection_ua:
+    http.http_user_agent|lowercase|contains:
+      - 'artex-agent'
+      - 'artex-judge-'
+      - 'artex-enrich/'
+      - 'norma/0.4'
+      - 'antifox-enrich/'
+      - 'scopeweaver'
+      - 'cyberstrikeai-webshell/'
+      - 'hexstrike-http-framework/'
+      - 'hexstrike-browseragent/'
+  condition: selection_ua
+falsepositives:
+  - Authorised penetration testing windows (exclude the source, not the UA string)
+level: medium
+tags:
+  - attack.reconnaissance
+  - attack.t1595.002

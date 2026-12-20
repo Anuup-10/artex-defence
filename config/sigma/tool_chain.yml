@@ -1,0 +1,29 @@
+title: Agentic Tool-Chain Sequence Recon to Exploit to Exec to C2
+id: 5f0f2c1e-artex-0007
+status: experimental
+description: One actor moves through recon, exploit and execution stages inside a short window (machine-speed intrusion).
+author: ARTEX Behavioural IDS (FYP)
+date: 2026/12/20
+logsource:
+  product: suricata
+  service: eve
+detection:
+  recon:
+    event_type: flow
+  exploit:
+    event_type: http
+    http.status:
+      - 200
+      - 201
+      - 302
+  exec:
+    event_type: ssh
+  condition: recon and exploit and exec within 5m
+falsepositives:
+  - Authorised penetration tests
+level: high
+tags:
+  - attack.reconnaissance
+  - attack.t1595.002
+  - attack.initial_access
+  - attack.t1190

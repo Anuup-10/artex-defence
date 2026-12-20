@@ -1,0 +1,21 @@
+title: High-Velocity Network Scan Burst
+id: 5f0f2c1e-artex-0006
+status: experimental
+description: One source contacts many ports/hosts in a short window, or SYN-only bursts consistent with automated recon.
+author: ARTEX Behavioural IDS (FYP)
+date: 2026/12/20
+logsource:
+  category: firewall
+detection:
+  timeframe: 60s
+  selection:
+    action: allow
+  condition: selection | count(dest_port) by src_ip > 15
+falsepositives:
+  - Vulnerability scanners and inventory tools (allowlist the authorised scanner source)
+level: medium
+tags:
+  - attack.discovery
+  - attack.t1046
+  - attack.reconnaissance
+  - attack.t1595.002

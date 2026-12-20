@@ -1,0 +1,28 @@
+title: Short Outbound Flow to Non-Standard Port
+id: 5f0f2c1e-artex-0008
+status: experimental
+description: Low-volume outbound flow to a non-standard port consistent with a reverse shell or agent callback.
+author: ARTEX Behavioural IDS (FYP)
+date: 2026/12/20
+logsource:
+  product: suricata
+  service: eve
+detection:
+  selection:
+    event_type: flow
+    dest_port:
+      - 4444
+      - 4445
+      - 1337
+      - 31337
+      - 8081
+      - 9001
+      - 5555
+  condition: selection
+falsepositives:
+  - Legitimate services on non-standard ports (inventory and allowlist)
+level: high
+tags:
+  - attack.command_and_control
+  - attack.t1071.001
+  - attack.t1571

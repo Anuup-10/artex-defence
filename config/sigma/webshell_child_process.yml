@@ -1,0 +1,34 @@
+title: Web Server Process Spawning Shell or Certutil
+id: 5f0f2c1e-artex-0003
+status: experimental
+description: Apache/nginx/w3wp/php-cgi spawning cmd, powershell, sh, certutil or curl (web shell execution).
+author: ARTEX Behavioural IDS (FYP)
+date: 2026/12/20
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_parent:
+    ParentImage|endswith:
+      - '\w3wp.exe'
+      - '\php-cgi.exe'
+      - '\httpd.exe'
+      - '\nginx.exe'
+      - '\java.exe'
+  selection_child:
+    Image|endswith:
+      - '\cmd.exe'
+      - '\powershell.exe'
+      - '\certutil.exe'
+      - '\curl.exe'
+      - '\bitsadmin.exe'
+      - '\mshta.exe'
+  condition: selection_parent and selection_child
+falsepositives:
+  - Legitimate application maintenance scripts
+level: high
+tags:
+  - attack.persistence
+  - attack.t1505.003
+  - attack.execution
+  - attack.t1059

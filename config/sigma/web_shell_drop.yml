@@ -1,0 +1,32 @@
+title: Web Shell Drop via certutil -decode or Base64 Pipe
+id: 5f0f2c1e-artex-0002
+status: experimental
+description: Command line decodes a payload into a web-accessible directory (ARTEX/Unit 42 pattern).
+author: ARTEX Behavioural IDS (FYP)
+date: 2026/12/20
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_certutil:
+    CommandLine|contains|all:
+      - 'certutil'
+      - '-decode'
+  selection_base64:
+    CommandLine|contains:
+      - 'base64 -d'
+      - 'base64 --decode'
+  selection_webroot:
+    CommandLine|contains:
+      - '/var/www'
+      - 'wwwroot'
+      - 'uploads'
+  condition: selection_certutil or (selection_base64 and selection_webroot)
+falsepositives:
+  - Legitimate deployment scripts
+level: high
+tags:
+  - attack.persistence
+  - attack.t1505.003
+  - attack.defense_evasion
+  - attack.t1140
