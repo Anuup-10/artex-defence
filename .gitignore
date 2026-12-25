@@ -25,8 +25,8 @@ keys/
 kali_lab
 kali_lab.pub
 known_hosts
-# Never commit the lab SSH key. It lives outside the repository (on the
-# original lab host under D:\FYP\context\artex-fyp\keys\); these patterns
+# Never commit the lab SSH key. It lives outside the repository (in a lab-only
+# keys directory on the lab host); these patterns
 # guard against accidental copies into the checkout.
 
 # --- Editor / OS ------------------------------------------------------------

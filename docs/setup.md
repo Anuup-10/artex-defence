@@ -60,14 +60,6 @@ sudo chmod 440 /etc/sudoers.d/90-artex-lab
 
 Verify with `sudo -n true; echo $?` (0 means passwordless sudo works).
 
-### Helper script
-
-The repository includes `scripts/setup_lab.sh`, which performs the package installation and sudoers step for you. Run it from the repository root:
-
-```bash
-sudo bash scripts/setup_lab.sh
-```
-
 ### Suricata configuration
 
 On Linux the runner uses the Debian/Kali default configuration `/etc/suricata/suricata.yaml` (which has `eve.json` enabled) and replaces the rule set with `config/suricata/lab.rules` via `-S`. No edit to `/etc/suricata/suricata.yaml` is required for the lab rules. `config/suricata/lab.yaml` is a minimal Suricata 8 configuration kept in the repo for reference; the runner does not use it. A different config path can be supplied with `ARTEX_SURICATA_CONF` (section 5).
@@ -97,16 +89,6 @@ The scenario runner works natively on Windows 11. It captures the Npcap loopback
 
 `requirements-charts.txt` installs `numpy>=1.24` and `matplotlib>=3.7`. The engine itself does not import them.
 
-### Helper script
-
-From an elevated PowerShell in the repository root:
-
-```powershell
-powershell -ExecutionPolicy Bypass -File scripts\setup_windows.ps1
-```
-
-The helper checks (and where possible installs via winget) the prerequisites and runs the preflight check.
-
 ### Preflight check
 
 From an elevated PowerShell in the repository root:
@@ -125,7 +107,7 @@ Instead of a native Windows setup or a separate Kali VM, you can run the Linux s
 wsl --install -d Ubuntu
 ```
 
-Inside the Ubuntu shell, clone the repository and follow section 2A (packages, sudoers or `sudo bash scripts/setup_lab.sh`, `--check`). Run the mock agent, the capture and the runner all inside the same WSL2 distribution: the WSL2 loopback interface is separate from the Windows host's loopback, and the Linux capture and Suricata steps rely on WSL2's own `lo` interface and `sudo`.
+Inside the Ubuntu shell, clone the repository and follow section 2A (packages, sudoers and `--check`). Run the mock agent, the capture and the runner all inside the same WSL2 distribution: the WSL2 loopback interface is separate from the Windows host's loopback, and the Linux capture and Suricata steps rely on WSL2's own `lo` interface and `sudo`.
 
 ## 3. Verify Suricata
 
@@ -249,7 +231,6 @@ Run `--check` after setting an override to confirm the runner picks it up.
 | Npcap not installed, or the Npcap installation was declined during Wireshark setup | Npcap is a separate component bundled with the Wireshark installer and can be skipped | re-run the Wireshark installer and accept Npcap, or install Npcap from its own installer; then re-run `--check` |
 | Suricata config or classification file missing on Windows | `suricata.exe` was found but `suricata.yaml` (or the `classification.config` / `reference.config` it references) is not at the default location, or the install is incomplete | check the `Suricata` folder under `Program Files` for `suricata.yaml` and the `classification.config` / `reference.config` files; reinstall with `winget install -e --id OISF.Suricata` if files are missing; set `ARTEX_SURICATA_CONF` to the correct `suricata.yaml` |
 | `capture.pcap` is empty because `dumpcap.exe` was killed instead of stopped gracefully | `dumpcap` buffers and writes the pcap header/footer on clean shutdown; terminating it abruptly can leave an empty or truncated capture | re-run the scenario; if you start `dumpcap` manually, stop it gracefully (Ctrl+C or `Stop-Process` without `-Force`, or let the runner stop it); check the pcap is non-empty before replaying |
-| PowerShell refuses to run `scripts\setup_windows.ps1` (`running scripts is disabled on this system`) | default PowerShell execution policy | run it with `powershell -ExecutionPolicy Bypass -File scripts\setup_windows.ps1` from an elevated prompt, or `Set-ExecutionPolicy -Scope Process Bypass` for the current session |
 | `winget` is blocked by SmartScreen, or the winget command is not found | Windows Defender SmartScreen prompt on the installer, or App Installer/winget not available | approve the SmartScreen prompt (verify the publisher first), or install the component from its official installer (python.org, suricata.io, wireshark.org); update App Installer from the Microsoft Store if `winget` is missing |
 | `ModuleNotFoundError: No module named 'engine'` | command not run from the repository root | `cd` to the cloned `artex-defence` directory |
 | `ModuleNotFoundError: No module named 'matplotlib'` when making charts | chart packages not installed | `py -3 -m pip install -r requirements-charts.txt` |
@@ -264,4 +245,4 @@ The recorded run used a Kali Linux VM (`kali@192.168.80.128`) on VMware Workstat
 scp -i <path-to-kali_lab> -r engine mock_agent scripts config tests docs README.md kali@192.168.80.128:/home/kali/artex-fyp/
 ```
 
-and the original host test command was `D:\FYP\.venv\Scripts\python.exe -m unittest discover -s tests -v` from `D:\FYP\artex_defence`. Both are superseded by section 1 and section 4.
+and the original host test command was `python -m unittest discover -s tests -v` from the repository root. Both are superseded by section 1 and section 4.
